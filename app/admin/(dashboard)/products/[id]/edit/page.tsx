@@ -79,6 +79,7 @@ export default async function EditProductPage({
         // Pricing
         price: product.price.toString(),
         oldPrice: product.oldPrice?.toString() ?? null,
+        volume: product.volume,
 
         // Category
         categoryId: product.categoryId,

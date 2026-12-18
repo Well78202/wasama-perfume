@@ -220,11 +220,16 @@ model Admin {
 // =========================
 
 model StoreSettings {
-  id          String   @id @default("main")
-  storeNameAr String   @default("وسامة برفيوم")
-  storeNameEn String   @default("Wasama Perfume")
-  whatsapp    String   @default("")
-  updatedAt   DateTime @updatedAt
+  id                   String   @id @default("main")
+  storeNameAr          String   @default("وسامة برفيوم")
+  storeNameEn          String   @default("Wasama Perfume")
+  whatsapp             String   @default("")
+  vodafoneCashNumber   String   @default("")
+  instapayAddress      String   @default("")
+  vodafoneCashEnabled  Boolean  @default(false)
+  instapayEnabled      Boolean  @default(false)
+  paymentInstructions  String   @default("") @db.Text
+  updatedAt            DateTime @updatedAt
 }
 
 // =========================

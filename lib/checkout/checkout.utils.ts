@@ -6,7 +6,6 @@ import type {
   CartProduct,
   CheckoutForm,
   CheckoutRow,
-  PublicPaymentSettings,
   ShippingRate,
 } from "./checkout.types";
 
@@ -99,39 +98,4 @@ export function getSelectedBostaDistrict(
   return locations.find(
     (location) => location.districtId === districtId,
   );
-}
-
-/**
- * Get payment destination based on selected method.
- */
-export function getPaymentDestination(
-  form: CheckoutForm,
-  settings: PublicPaymentSettings,
-): string {
-  return form.paymentMethod === "VODAFONE_CASH"
-    ? settings.vodafoneCashNumber
-    : settings.instapayAddress;
-}
-
-/**
- * Determine the first available payment method.
- */
-export function getInitialPaymentMethod(
-  settings: PublicPaymentSettings,
-): CheckoutForm["paymentMethod"] | null {
-  if (
-    settings.vodafoneCashEnabled &&
-    settings.vodafoneCashNumber.trim()
-  ) {
-    return "VODAFONE_CASH";
-  }
-
-  if (
-    settings.instapayEnabled &&
-    settings.instapayAddress.trim()
-  ) {
-    return "INSTAPAY";
-  }
-
-  return null;
 }

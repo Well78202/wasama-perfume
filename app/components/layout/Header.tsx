@@ -1,7 +1,6 @@
 
 import Image from "next/image";
 import Link from "next/link";
-
 import MobileMenu from "@/app/components/layout/MobileMenu";
 import LanguageSwitcher from "@/app/components/layout/LanguageSwitcher";
 import WishlistHeaderButton from "@/app/components/layout/WishlistHeaderButton";
@@ -39,8 +38,8 @@ export default function Header({ locale }: HeaderProps) {
       href: `${prefix}/categories/women`,
     },
     {
-      name: t.oriental,
-      href: `${prefix}/categories/oriental`,
+      name: t.unisex,
+      href: `${prefix}/categories/unisex`,
     },
     {
       name: t.offers,

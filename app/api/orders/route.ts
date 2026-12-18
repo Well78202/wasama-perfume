@@ -3,15 +3,17 @@ import { NextResponse } from "next/server";
 import { createHash, randomUUID } from "node:crypto";
 import { Prisma } from "@prisma/client";
 import { z } from "zod";
+
 import { prisma } from "@/lib/prisma";
-import { getGovernorate } from "@/lib/governorates";
-import {
-  getStoreSettings,
-  isPaymentMethodAvailable,
-  type StoreSettingsData,
-} from "@/lib/store-settings";
+import { getBostaDistricts } from "@/lib/bosta-locations";
+import { getBostaShippingFee } from "@/lib/bosta-pricing";
+import { getStoreSettings } from "@/lib/store-settings";
 
 export const runtime = "nodejs";
+
+// ============================================
+// VALIDATION
+// ============================================
 
 const phone = z.string().regex(/^01[0125]\d{8}$/);
 
@@ -25,14 +27,29 @@ const itemSchema = z
 const bodySchema = z
   .object({
     checkoutKey: z.string().uuid(),
+
     customerName: z.string().trim().min(3).max(100),
+
     phone,
+
     alternatePhone: z.union([phone, z.literal("")]).optional(),
-    governorate: z.string().min(1).max(60),
-    city: z.string().trim().min(2).max(100),
+
+    // حقول قديمة اختيارية للتوافق مع صفحة Checkout الحالية.
+    // لا يتم استخدامها في تحديد الشحن.
+    governorate: z.string().max(100).optional(),
+    city: z.string().max(100).optional(),
+
+    // بيانات بوسطة
+    bostaCityId: z.string().trim().min(1).max(100),
+    bostaDistrictId: z.string().trim().min(1).max(100),
+    bostaZoneId: z.string().trim().max(100).optional().default(""),
+
     address: z.string().trim().min(10).max(500),
+
     notes: z.string().trim().max(1000).optional(),
-    paymentMethod: z.enum(["VODAFONE_CASH", "INSTAPAY"]),
+
+    paymentMethod: z.literal("CASH_ON_DELIVERY"),
+
     items: z.array(itemSchema).min(1).max(99),
   })
   .strict()
@@ -48,16 +65,30 @@ const bodySchema = z
 
 type Body = z.infer<typeof bodySchema>;
 
+// ============================================
+// PRISMA ORDER TYPES
+// ============================================
+
+const orderInclude = {
+  items: true,
+} satisfies Prisma.OrderInclude;
+
 type StoredOrder = Prisma.OrderGetPayload<{
-  include: { items: true };
+  include: typeof orderInclude;
 }>;
+
+// ============================================
+// RESPONSE HELPERS
+// ============================================
 
 function fail(message: string, status = 400) {
   return NextResponse.json(
     { error: message },
     {
       status,
-      headers: { "Cache-Control": "no-store" },
+      headers: {
+        "Cache-Control": "no-store",
+      },
     },
   );
 }
@@ -71,11 +102,17 @@ function hashPayload(data: Body) {
     customerName: data.customerName,
     phone: data.phone,
     alternatePhone: data.alternatePhone || "",
-    governorate: data.governorate,
-    city: data.city,
+
+    // المحافظة لم تعد جزءًا من بيانات الطلب المعتمدة.
+    bostaCityId: data.bostaCityId,
+    bostaDistrictId: data.bostaDistrictId,
+    bostaZoneId: data.bostaZoneId || "",
+
     address: data.address,
     notes: data.notes || "",
-    paymentMethod: data.paymentMethod,
+
+    paymentMethod: "CASH_ON_DELIVERY",
+
     items: [...data.items].sort((a, b) =>
       a.slug.localeCompare(b.slug),
     ),
@@ -92,61 +129,58 @@ function hashPayload(data: Body) {
 
 function orderResponse(
   order: StoredOrder,
-  settings: StoreSettingsData,
+  settings: Awaited<ReturnType<typeof getStoreSettings>>,
 ) {
-  const governorate = getGovernorate(order.governorate);
-
-  const destination =
-    order.paymentMethod === "VODAFONE_CASH"
-      ? settings.vodafoneCashNumber
-      : settings.instapayAddress;
-
   const whatsapp = settings.whatsapp.replace(/\D/g, "");
 
   const message = [
     `طلب جديد - ${settings.storeNameAr}`,
     `رقم الطلب: ${order.orderNumber}`,
+    "",
     `الاسم: ${order.customerName}`,
     `الهاتف: ${order.phone}`,
-    `المحافظة: ${governorate?.[1] ?? order.governorate}`,
-    `المدينة: ${order.city}`,
+
+    ...(order.alternatePhone
+      ? [`هاتف بديل: ${order.alternatePhone}`]
+      : []),
+
+    `المدينة: ${order.governorate}`,
+    `المنطقة: ${order.city}`,
     `العنوان: ${order.address}`,
+
+    ...(order.notes ? [`ملاحظات: ${order.notes}`] : []),
+
     "",
     "المنتجات:",
+
     ...order.items.map(
       (item) =>
         `- ${item.productName} × ${item.quantity} = ${item.total.toFixed(2)} ج.م`,
     ),
+
     "",
     `إجمالي المنتجات: ${order.subtotal.toFixed(2)} ج.م`,
     `الشحن: ${order.shippingFee.toFixed(2)} ج.م`,
-    `الإجمالي: ${order.total.toFixed(2)} ج.م`,
-    `طريقة الدفع: ${
-      order.paymentMethod === "VODAFONE_CASH"
-        ? "Vodafone Cash"
-        : "InstaPay"
-    }`,
-    `حساب التحويل: ${
-      destination || "يرجى التواصل مع المتجر"
-    }`,
-    ...(settings.paymentInstructions
-      ? ["", settings.paymentInstructions]
-      : []),
+    `الإجمالي شامل الشحن: ${order.total.toFixed(2)} ج.م`,
+
+    "طريقة الدفع: الدفع عند الاستلام",
+
     "",
-    "سأرفق صورة إثبات التحويل في هذه المحادثة.",
+    "يرجى تأكيد الطلب والعنوان قبل تجهيز الشحنة.",
   ].join("\n");
 
   return NextResponse.json(
     {
+      success: true,
       orderNumber: order.orderNumber,
       total: Number(order.total),
-      whatsappUrl: whatsapp
-        ? `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`
-        : null,
+      whatsappUrl: `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`,
     },
     {
       status: 201,
-      headers: { "Cache-Control": "no-store" },
+      headers: {
+        "Cache-Control": "no-store",
+      },
     },
   );
 }
@@ -156,9 +190,6 @@ function orderResponse(
 // ============================================
 
 async function checkRateLimit(request: Request) {
-  // Trust proxy headers only if the hosting proxy
-  // overwrites them with the real client IP.
-
   const ip =
     request.headers.get("x-real-ip") ||
     request.headers
@@ -181,11 +212,21 @@ async function checkRateLimit(request: Request) {
 
   const counter = await prisma.checkoutRateLimit.upsert({
     where: { key },
-    create: { key, count: 1 },
-    update: {
-      count: { increment: 1 },
+
+    create: {
+      key,
+      count: 1,
     },
-    select: { count: true },
+
+    update: {
+      count: {
+        increment: 1,
+      },
+    },
+
+    select: {
+      count: true,
+    },
   });
 
   return counter.count <= 10;
@@ -197,6 +238,10 @@ async function checkRateLimit(request: Request) {
 
 export async function POST(request: Request) {
   try {
+    // ========================================
+    // REQUEST SIZE PROTECTION
+    // ========================================
+
     const length = Number(
       request.headers.get("content-length") || 0,
     );
@@ -204,6 +249,10 @@ export async function POST(request: Request) {
     if (length > 20_000) {
       return fail("Request too large", 413);
     }
+
+    // ========================================
+    // PARSE JSON
+    // ========================================
 
     let raw: unknown;
 
@@ -220,6 +269,7 @@ export async function POST(request: Request) {
     }
 
     const data = parsed.data;
+
     const payloadHash = hashPayload(data);
 
     // ========================================
@@ -230,9 +280,8 @@ export async function POST(request: Request) {
       where: {
         checkoutKey: data.checkoutKey,
       },
-      include: {
-        items: true,
-      },
+
+      include: orderInclude,
     });
 
     if (existing) {
@@ -245,54 +294,61 @@ export async function POST(request: Request) {
 
       const settings = await getStoreSettings();
 
+      if (!settings.whatsapp.replace(/\D/g, "")) {
+        return fail(
+          "Order confirmation service is unavailable.",
+          503,
+        );
+      }
+
       return orderResponse(existing, settings);
     }
 
     // ========================================
-    // RATE LIMIT + CUSTOMER VALIDATION
+    // RATE LIMIT
     // ========================================
 
     if (!(await checkRateLimit(request))) {
-      return fail("Too many requests. Try again later.", 429);
+      return fail(
+        "Too many requests. Try again later.",
+        429,
+      );
     }
 
-    if (!getGovernorate(data.governorate)) {
-      return fail("Invalid governorate");
+    // ========================================
+    // BOSTA VALIDATION
+    // ========================================
+
+    const bostaLocations = await getBostaDistricts();
+
+    const selectedBostaDistrict = bostaLocations.find(
+      (location) =>
+        location.cityId === data.bostaCityId &&
+        location.districtId === data.bostaDistrictId,
+    );
+
+    if (!selectedBostaDistrict) {
+      return fail("Invalid Bosta delivery area");
     }
+
+    // التحقق من أن Zone ID يطابق بيانات بوسطة
+    const expectedZoneId = selectedBostaDistrict.zoneId || "";
+    const receivedZoneId = data.bostaZoneId || "";
+
+    if (receivedZoneId !== expectedZoneId) {
+      return fail("Invalid Bosta delivery zone");
+    }
+
+    // ========================================
+    // STORE SETTINGS
+    // ========================================
 
     const settings = await getStoreSettings();
 
-    if (
-      !isPaymentMethodAvailable(
-        settings,
-        data.paymentMethod,
-      )
-    ) {
-      return fail(
-        "طريقة الدفع المحددة غير متاحة حاليًا.",
-      );
-    }
-
     if (!settings.whatsapp.replace(/\D/g, "")) {
       return fail(
-        "خدمة تأكيد الطلبات غير متاحة حاليًا. يرجى التواصل مع المتجر.",
+        "Order confirmation service is unavailable.",
         503,
-      );
-    }
-
-    // ========================================
-    // SHIPPING
-    // ========================================
-
-    const shipping = await prisma.shippingRate.findUnique({
-      where: {
-        code: data.governorate,
-      },
-    });
-
-    if (!shipping?.isActive) {
-      return fail(
-        "Shipping is not available for this governorate",
       );
     }
 
@@ -305,8 +361,10 @@ export async function POST(request: Request) {
         slug: {
           in: data.items.map((item) => item.slug),
         },
+
         isActive: true,
       },
+
       select: {
         id: true,
         slug: true,
@@ -326,14 +384,7 @@ export async function POST(request: Request) {
       ]),
     );
 
-    const orderItems: {
-      productId: string;
-      productSlug: string;
-      productName: string;
-      quantity: number;
-      unitPrice: Prisma.Decimal;
-      total: Prisma.Decimal;
-    }[] = [];
+    const orderItems: Prisma.OrderItemCreateWithoutOrderInput[] = [];
 
     for (const item of data.items) {
       const product = productMap.get(item.slug);
@@ -357,11 +408,20 @@ export async function POST(request: Request) {
     // ========================================
 
     const subtotal = orderItems.reduce(
-      (sum, item) => sum.add(item.total),
+      (sum, item) =>
+        sum.add(item.total as Prisma.Decimal),
       new Prisma.Decimal(0),
     );
 
-    const total = subtotal.add(shipping.price);
+    let shippingFee: number;
+    try {
+      shippingFee = await getBostaShippingFee(selectedBostaDistrict.cityName, subtotal.toNumber());
+    } catch (error) {
+      console.error("Bosta shipping price failed:", error instanceof Error ? error.message : "Unknown error");
+      return fail("Unable to calculate Bosta shipping fee. Please try again.", 503);
+    }
+
+    const total = subtotal.add(new Prisma.Decimal(shippingFee));
 
     // ========================================
     // SAVE ORDER
@@ -380,24 +440,35 @@ export async function POST(request: Request) {
         customerName: data.customerName,
         phone: data.phone,
         alternatePhone: data.alternatePhone || null,
-        governorate: data.governorate,
-        city: data.city,
+
+        // توافق مؤقت مع Prisma schema القديمة:
+        // نخزن اسم مدينة بوسطة في حقل governorate القديم.
+        governorate: selectedBostaDistrict.cityName,
+
+        // اسم المنطقة / الحي المختار من بوسطة.
+        city: selectedBostaDistrict.districtName,
+
+        bostaCityId: selectedBostaDistrict.cityId,
+        bostaDistrictId: selectedBostaDistrict.districtId,
+        bostaZoneId: selectedBostaDistrict.zoneId,
+
         address: data.address,
         notes: data.notes || null,
 
-        paymentMethod: data.paymentMethod,
+        paymentMethod: "CASH_ON_DELIVERY",
+        paymentStatus: "PENDING",
+        status: "PENDING_CONFIRMATION",
 
         subtotal,
-        shippingFee: shipping.price,
+        shippingFee: new Prisma.Decimal(shippingFee),
         total,
 
         items: {
           create: orderItems,
         },
       },
-      include: {
-        items: true,
-      },
+
+      include: orderInclude,
     });
 
     return orderResponse(order, settings);
@@ -417,6 +488,7 @@ export async function POST(request: Request) {
         error instanceof Prisma.PrismaClientKnownRequestError
           ? error.code
           : "UNKNOWN",
+
       message:
         error instanceof Error
           ? error.message

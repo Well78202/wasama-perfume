@@ -1,4 +1,3 @@
-
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -17,9 +16,7 @@ type CategoryPageProps = {
 
 /* ================= METADATA ================= */
 
-export async function generateMetadata({
-  params,
-}: CategoryPageProps): Promise<Metadata> {
+export async function generateMetadata({ params }: CategoryPageProps): Promise<Metadata> {
   const { slug } = await params;
 
   const category = await prisma.category.findUnique({
@@ -48,9 +45,7 @@ export async function generateMetadata({
   return {
     title: category.nameEn,
 
-    description:
-      category.descriptionEn ??
-      `Shop ${category.nameEn} at Wasama Perfume.`,
+    description: category.descriptionEn ?? `Shop ${category.nameEn} at Wasama Perfume.`,
 
     alternates: {
       canonical: `/en/categories/${encodedSlug}`,
@@ -66,9 +61,7 @@ export async function generateMetadata({
 
 /* ================= PAGE ================= */
 
-export default async function EnglishCategoryPage({
-  params,
-}: CategoryPageProps) {
+export default async function EnglishCategoryPage({ params }: CategoryPageProps) {
   const { slug } = await params;
 
   const category = await prisma.category.findUnique({
@@ -114,35 +107,24 @@ export default async function EnglishCategoryPage({
     <>
       <Header locale="en" />
 
-      <main
-        dir="ltr"
-        className="min-h-screen bg-[#fffaf3] text-left"
-      >
+      <main dir="ltr" className="min-h-screen bg-[#fffaf3] text-left">
         {/* ================= BREADCRUMB ================= */}
 
         <div className="border-b border-black/10">
           <div className="mx-auto flex max-w-360 items-center gap-2 px-5 py-4 text-xs text-neutral-500 lg:px-8">
-            <Link
-              href="/en"
-              className="transition-colors hover:text-[#a66d36]"
-            >
+            <Link href="/en" className="transition-colors hover:text-[#a66d36]">
               Home
             </Link>
 
             <ChevronRight size={13} />
 
-            <Link
-              href="/en/categories"
-              className="transition-colors hover:text-[#a66d36]"
-            >
+            <Link href="/en/categories" className="transition-colors hover:text-[#a66d36]">
               Categories
             </Link>
 
             <ChevronRight size={13} />
 
-            <span className="truncate font-semibold text-[#171717]">
-              {category.nameEn}
-            </span>
+            <span className="truncate font-semibold text-[#171717]">{category.nameEn}</span>
           </div>
         </div>
 
@@ -167,15 +149,11 @@ export default async function EnglishCategoryPage({
           <div className="relative mx-auto max-w-360 px-5 py-16 text-center sm:py-20 lg:px-8 lg:py-24">
             {/* Small Title */}
 
-            <p className="mb-4 text-xs font-bold tracking-[0.25em] text-[#d5a86e]">
-              WASAMA PERFUME
-            </p>
+            <p className="mb-4 text-xs font-bold tracking-[0.25em] text-[#d5a86e]">WASAMA PERFUME</p>
 
             {/* Category Name */}
 
-            <h1 className="text-4xl font-extrabold text-white sm:text-5xl lg:text-6xl">
-              {category.nameEn}
-            </h1>
+            <h1 className="text-4xl font-extrabold text-white sm:text-5xl lg:text-6xl">{category.nameEn}</h1>
 
             {/* Description */}
 
@@ -195,22 +173,14 @@ export default async function EnglishCategoryPage({
 
             <div className="mb-10 flex items-end justify-between gap-5 border-b border-black/10 pb-5">
               <div>
-                <p className="text-xs font-bold tracking-[0.15em] text-[#a66d36]">
-                  COLLECTION
-                </p>
+                <p className="text-xs font-bold tracking-[0.15em] text-[#a66d36]">COLLECTION</p>
 
-                <h2 className="mt-2 text-2xl font-extrabold text-[#171717] sm:text-3xl">
-                  {category.nameEn}
-                </h2>
+                <h2 className="mt-2 text-2xl font-extrabold text-[#171717] sm:text-3xl">{category.nameEn}</h2>
               </div>
 
               <p className="shrink-0 text-sm text-neutral-500">
-                <span className="font-bold text-[#171717]">
-                  {category.products.length}
-                </span>{" "}
-                {category.products.length === 1
-                  ? "Product"
-                  : "Products"}
+                <span className="font-bold text-[#171717]">{category.products.length}</span>{" "}
+                {category.products.length === 1 ? "Product" : "Products"}
               </p>
             </div>
 
@@ -227,22 +197,15 @@ export default async function EnglishCategoryPage({
 
                       slug: product.slug,
 
-                      image:
-                        product.images[0]?.url ??
-                        "/images/products/placeholder.jpg",
+                      image: product.images[0]?.url ?? "/images/products/placeholder.jpg",
 
                       price: Number(product.price),
 
-                      oldPrice:
-                        product.oldPrice !== null
-                          ? Number(product.oldPrice)
-                          : undefined,
+                      oldPrice: product.oldPrice !== null ? Number(product.oldPrice) : undefined,
 
-                      badge: product.isBestSeller
-                        ? "BEST SELLER"
-                        : product.isFeatured
-                          ? "FEATURED"
-                          : undefined,
+                      volume: product.volume,
+
+                      badge: product.isBestSeller ? "BEST SELLER" : product.isFeatured ? "FEATURED" : undefined,
                     }}
                   />
                 ))}
@@ -252,14 +215,9 @@ export default async function EnglishCategoryPage({
 
               <div className="flex min-h-80 items-center justify-center rounded-[24px] border border-[#e5d8c8] bg-[#f7eee3] px-6 text-center">
                 <div>
-                  <h2 className="text-xl font-extrabold text-[#171717]">
-                    No Products Available
-                  </h2>
+                  <h2 className="text-xl font-extrabold text-[#171717]">No Products Available</h2>
 
-                  <p className="mt-2 text-sm text-neutral-500">
-                    New products will be added to this collection
-                    soon.
-                  </p>
+                  <p className="mt-2 text-sm text-neutral-500">New products will be added to this collection soon.</p>
 
                   <Link
                     href="/en/products"
@@ -289,9 +247,7 @@ export default async function EnglishCategoryPage({
         {category.products.length > 0 && (
           <section className="px-5 pb-16 sm:pb-20 lg:px-8 lg:pb-24">
             <div className="mx-auto max-w-360 border-t border-black/10 pt-10 text-center">
-              <p className="text-sm text-neutral-500">
-                Looking for something different?
-              </p>
+              <p className="text-sm text-neutral-500">Looking for something different?</p>
 
               <Link
                 href="/en/categories"
@@ -305,7 +261,6 @@ export default async function EnglishCategoryPage({
                 "
               >
                 Explore All Categories
-
                 <ChevronRight size={16} />
               </Link>
             </div>

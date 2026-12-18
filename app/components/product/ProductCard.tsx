@@ -1,12 +1,7 @@
-
 import AddToCartButton from "@/app/components/cart/AddToCartButton";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowUpLeft,
-  ArrowUpRight,
-  Eye,
-} from "lucide-react";
+import { ArrowUpLeft, ArrowUpRight, Eye } from "lucide-react";
 import WishlistButton from "@/app/components/product/WishlistButton";
 import type { Locale } from "@/lib/translations";
 
@@ -18,33 +13,23 @@ type ProductCardProps = {
     image: string;
     price: number;
     oldPrice?: number;
+    volume?: number | null;
     badge?: string;
   };
 };
 
-export default function ProductCard({
-  locale,
-  product,
-}: ProductCardProps) {
+export default function ProductCard({ locale, product }: ProductCardProps) {
   const isArabic = locale === "ar";
   const prefix = isArabic ? "" : "/en";
 
   const productUrl = `${prefix}/products/${product.slug}`;
 
   const discount =
-    product.oldPrice !== undefined &&
-    product.oldPrice > product.price
-      ? Math.round(
-          ((product.oldPrice - product.price) /
-            product.oldPrice) *
-            100
-        )
+    product.oldPrice !== undefined && product.oldPrice > product.price
+      ? Math.round(((product.oldPrice - product.price) / product.oldPrice) * 100)
       : null;
 
-  const formatPrice = (price: number) =>
-    price.toLocaleString(
-      isArabic ? "ar-EG" : "en-EG"
-    );
+  const formatPrice = (price: number) => price.toLocaleString(isArabic ? "ar-EG" : "en-EG");
 
   return (
     <article
@@ -121,19 +106,12 @@ export default function ProductCard({
           </div>
 
           <div className="pointer-events-auto shrink-0">
-            <WishlistButton
-              productId={product.slug}
-              locale={locale}
-            />
+            <WishlistButton productId={product.slug} locale={locale} />
           </div>
         </div>
 
         {/* IMAGE LINK */}
-        <Link
-          href={productUrl}
-          aria-label={product.name}
-          className="absolute inset-0 z-10"
-        />
+        <Link href={productUrl} aria-label={product.name} className="absolute inset-0 z-10" />
 
         {/* QUICK VIEW */}
         <div
@@ -150,9 +128,7 @@ export default function ProductCard({
           "
         >
           <Eye size={15} />
-          {isArabic
-            ? "اكتشف العطر"
-            : "Discover Fragrance"}
+          {isArabic ? "اكتشف العطر" : "Discover Fragrance"}
         </div>
       </div>
 
@@ -168,27 +144,35 @@ export default function ProductCard({
             sm:text-sm
           "
         >
-          <Link href={productUrl}>
-            {product.name}
-          </Link>
+          <Link href={productUrl}>{product.name}</Link>
         </h3>
 
-        {/* PRICE */}
-        <div className="mb-6 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+        {/* PRICE & VOLUME */}
+        <div className="mb-6 flex flex-wrap items-center gap-x-2 gap-y-2">
           <span className="text-[17px] font-extrabold text-[#171717]">
             {formatPrice(product.price)}
 
-            <span className="ms-1 text-[11px] font-semibold">
-              {isArabic ? "ج.م" : "EGP"}
-            </span>
+            <span className="ms-1 text-[11px] font-semibold">{isArabic ? "ج.م" : "EGP"}</span>
           </span>
 
-          {product.oldPrice !== undefined &&
-            product.oldPrice > product.price && (
-              <span className="text-[11px] text-[#999] line-through">
-                {formatPrice(product.oldPrice)}
-              </span>
-            )}
+          {product.oldPrice !== undefined && product.oldPrice > product.price && (
+            <span className="text-[11px] text-[#999] line-through">{formatPrice(product.oldPrice)}</span>
+          )}
+
+          {product.volume != null && (
+            <span
+              className="
+        inline-flex items-center rounded-md
+        border border-[#e9dfd1]
+        bg-[#faf7f2]
+        px-2 py-1
+        text-[10px] font-bold
+        text-[#8c6239]
+      "
+            >
+              {formatPrice(product.volume)} {isArabic ? "مل" : "ml"}
+            </span>
+          )}
         </div>
 
         {/* BUTTONS */}
@@ -214,25 +198,14 @@ export default function ProductCard({
               [&_button:hover]:bg-[#a77c4b]!
             "
           >
-            <AddToCartButton
-              slug={product.slug}
-              locale={locale}
-            />
+            <AddToCartButton slug={product.slug} locale={locale} />
           </div>
 
           {/* DETAILS BUTTON */}
           <Link
             href={productUrl}
-            aria-label={
-              isArabic
-                ? "عرض تفاصيل المنتج"
-                : "View product details"
-            }
-            title={
-              isArabic
-                ? "عرض التفاصيل"
-                : "View details"
-            }
+            aria-label={isArabic ? "عرض تفاصيل المنتج" : "View product details"}
+            title={isArabic ? "عرض التفاصيل" : "View details"}
             className="
               flex h-10 w-10 shrink-0
               items-center justify-center
@@ -246,10 +219,7 @@ export default function ProductCard({
               hover:text-white
             "
           >
-            <Eye
-              size={18}
-              strokeWidth={1.8}
-            />
+            <Eye size={18} strokeWidth={1.8} />
           </Link>
         </div>
       </div>

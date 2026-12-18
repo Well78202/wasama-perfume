@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/admin-auth";
+import { BostaDeliveryError, createBostaDelivery } from "@/lib/bosta-deliveries";
 
 type ActionResult = {
   success: boolean;
@@ -295,6 +296,133 @@ export async function updateOrderStatus(
       error: "حصل خطأ أثناء تحديث الطلب.",
     };
   }
+}
+
+// ============================================
+// SEND ORDER TO BOSTA
+// ============================================
+
+export async function sendOrderToBosta(
+  orderId: string,
+): Promise<ActionResult & { trackingNumber?: string | null }> {
+  await requireAdmin();
+
+  if (!orderId) return { success: false, error: "Invalid order ID." };
+
+  const order = await prisma.order.findUnique({
+    where: { id: orderId },
+    include: { items: { orderBy: { id: "asc" } } },
+  });
+
+  if (!order) return { success: false, error: "Order not found." };
+  if (order.bostaShipmentId) {
+    return { success: false, error: "This order already has a Bosta shipment." };
+  }
+  if (order.bostaShipmentStatus) {
+    return {
+      success: false,
+      error: "Shipment status needs review in Bosta before another send attempt.",
+    };
+  }
+  if (
+    order.paymentMethod !== "CASH_ON_DELIVERY" ||
+    !["PENDING_CONFIRMATION", "CONFIRMED", "PROCESSING"].includes(order.status) ||
+    order.refundStatus !== "NONE" ||
+    !order.bostaCityId ||
+    !order.bostaDistrictId
+  ) {
+    return { success: false, error: "Order is not ready to send to Bosta." };
+  }
+
+  const claim = await prisma.order.updateMany({
+    where: {
+      id: order.id,
+      bostaShipmentId: null,
+      bostaShipmentStatus: null,
+      paymentMethod: "CASH_ON_DELIVERY",
+      status: { in: ["PENDING_CONFIRMATION", "CONFIRMED", "PROCESSING"] },
+      refundStatus: "NONE",
+    },
+    data: { bostaShipmentStatus: "CREATING", bostaError: null },
+  });
+
+  if (claim.count !== 1) {
+    return { success: false, error: "Another shipment request is already in progress." };
+  }
+
+  let created: Awaited<ReturnType<typeof createBostaDelivery>>;
+  try {
+    created = await createBostaDelivery({
+      orderNumber: order.orderNumber,
+      customerName: order.customerName,
+      phone: order.phone,
+      city: order.governorate,
+      cityId: order.bostaCityId,
+      districtId: order.bostaDistrictId,
+      zoneId: order.bostaZoneId,
+      address: order.address,
+      notes: order.notes,
+      cod: Number(order.total),
+      itemCount: order.items.reduce((sum, item) => sum + item.quantity, 0),
+      itemsDescription: order.items.map((item) => `${item.productName} × ${item.quantity}`).join(", "),
+    });
+  } catch (error) {
+    const uncertain = error instanceof BostaDeliveryError && error.uncertain;
+    const message = error instanceof Error ? error.message.slice(0, 1000) : "Unknown Bosta error";
+
+    await prisma.order.updateMany({
+      where: { id: order.id, bostaShipmentStatus: "CREATING", bostaShipmentId: null },
+      data: {
+        bostaShipmentStatus: uncertain ? "UNKNOWN" : null,
+        bostaError: message,
+      },
+    });
+
+    console.error("Create Bosta delivery failed:", message);
+    return {
+      success: false,
+      error: uncertain
+        ? "Bosta response was unclear. Check the Bosta dashboard before trying again."
+        : message,
+    };
+  }
+
+  try {
+    const saved = await prisma.order.updateMany({
+      where: { id: order.id, bostaShipmentStatus: "CREATING", bostaShipmentId: null },
+      data: {
+        bostaShipmentId: created.shipmentId,
+        bostaTrackingNumber: created.trackingNumber,
+        bostaShipmentStatus: "CREATED",
+        bostaCreatedAt: new Date(),
+        bostaLastSyncedAt: new Date(),
+        bostaError: null,
+        status: "CONFIRMED",
+      },
+    });
+
+    if (saved.count !== 1) throw new Error("Shipment was created but the order could not be updated");
+  } catch (error) {
+    console.error("Bosta delivery created but order update failed:", error);
+    try {
+      await prisma.order.updateMany({
+        where: { id: order.id, bostaShipmentStatus: "CREATING", bostaShipmentId: null },
+        data: {
+          bostaShipmentStatus: "UNKNOWN",
+          bostaError: "Bosta created the shipment, but saving its ID failed. Check Bosta before retrying.",
+        },
+      });
+    } catch (saveError) {
+      console.error("Unable to mark Bosta shipment for reconciliation:", saveError);
+    }
+    return {
+      success: false,
+      error: "Bosta created the shipment, but Wasama could not save its tracking details. Check Bosta before retrying.",
+    };
+  }
+
+  refreshOrders();
+  return { success: true, trackingNumber: created.trackingNumber };
 }
 
 // ============================================

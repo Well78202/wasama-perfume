@@ -1,25 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
-import {
-  Mail,
-  MapPin,
-  Phone,
-} from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 
-import {
-  getMessages,
-  type Locale,
-} from "@/lib/translations";
+import { getMessages, type Locale } from "@/lib/translations";
 
 type FooterProps = {
   locale: Locale;
 };
 
-function InstagramIcon({
-  className = "",
-}: {
-  className?: string;
-}) {
+function InstagramIcon({ className = "" }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -33,37 +22,20 @@ function InstagramIcon({
     >
       <rect x="3" y="3" width="18" height="18" rx="5" />
       <circle cx="12" cy="12" r="4" />
-      <circle
-        cx="17.5"
-        cy="6.5"
-        r="1"
-        fill="currentColor"
-        stroke="none"
-      />
+      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
     </svg>
   );
 }
 
-function FacebookIcon({
-  className = "",
-}: {
-  className?: string;
-}) {
+function FacebookIcon({ className = "" }: { className?: string }) {
   return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      aria-hidden="true"
-      className={className}
-    >
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
       <path d="M13.5 21v-8h2.8l.4-3h-3.2V8.1c0-.9.3-1.6 1.7-1.6H17V3.8c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5V10H7v3h3v8h3.5Z" />
     </svg>
   );
 }
 
-export default function Footer({
-  locale,
-}: FooterProps) {
+export default function Footer({ locale }: FooterProps) {
   const t = getMessages(locale).Footer;
 
   const isArabic = locale === "ar";
@@ -83,8 +55,8 @@ export default function Footer({
       href: `${prefix}/categories/women`,
     },
     {
-      name: t.oriental,
-      href: `${prefix}/categories/oriental`,
+      name: t.unisex,
+      href: `${prefix}/categories/unisex`,
     },
     {
       name: t.offers,
@@ -138,21 +110,13 @@ export default function Footer({
           <div className="sm:col-span-2 lg:col-span-4">
             <Link
               href={isArabic ? "/" : "/en"}
-              aria-label={
-                isArabic
-                  ? "وسامة برفيوم - الرئيسية"
-                  : "Wasama Perfume - Home"
-              }
+              aria-label={isArabic ? "وسامة برفيوم - الرئيسية" : "Wasama Perfume - Home"}
               className="inline-block"
             >
               <div className="relative h-20 w-40 overflow-hidden bg-[#fffaf3]">
                 <Image
                   src="/images/logo.jpeg"
-                  alt={
-                    isArabic
-                      ? "وسامة برفيوم"
-                      : "Wasama Perfume"
-                  }
+                  alt={isArabic ? "وسامة برفيوم" : "Wasama Perfume"}
                   fill
                   sizes="160px"
                   className="object-contain p-2"
@@ -160,9 +124,7 @@ export default function Footer({
               </div>
             </Link>
 
-            <p className="mt-6 max-w-sm text-sm leading-7 text-white/55">
-              {t.description}
-            </p>
+            <p className="mt-6 max-w-sm text-sm leading-7 text-white/55">{t.description}</p>
 
             {/* Social */}
             <div className="mt-7 flex items-center gap-3">
@@ -204,9 +166,7 @@ export default function Footer({
 
           {/* Shop */}
           <div className="lg:col-span-2">
-            <h3 className="text-sm font-bold text-[#d5a86e]">
-              {t.shop}
-            </h3>
+            <h3 className="text-sm font-bold text-[#d5a86e]">{t.shop}</h3>
 
             <ul className="mt-6 space-y-4">
               {shopLinks.map((link) => (
@@ -228,9 +188,7 @@ export default function Footer({
 
           {/* Company */}
           <div className="lg:col-span-2">
-            <h3 className="text-sm font-bold text-[#d5a86e]">
-              {t.help}
-            </h3>
+            <h3 className="text-sm font-bold text-[#d5a86e]">{t.help}</h3>
 
             <ul className="mt-6 space-y-4">
               {companyLinks.map((link) => (
@@ -252,9 +210,7 @@ export default function Footer({
 
           {/* Contact */}
           <div className="sm:col-span-2 lg:col-span-4">
-            <h3 className="text-sm font-bold text-[#d5a86e]">
-              {t.contactTitle}
-            </h3>
+            <h3 className="text-sm font-bold text-[#d5a86e]">{t.contactTitle}</h3>
 
             <div className="mt-6 space-y-5">
               <a
@@ -266,15 +222,9 @@ export default function Footer({
                   hover:text-white
                 "
               >
-                <Phone
-                  size={18}
-                  strokeWidth={1.5}
-                  className="mt-0.5 shrink-0 text-[#d5a86e]"
-                />
+                <Phone size={18} strokeWidth={1.5} className="mt-0.5 shrink-0 text-[#d5a86e]" />
 
-                <span dir="ltr">
-                  +201204791050
-                </span>
+                <span dir="ltr">+201204791050</span>
               </a>
 
               <a
@@ -286,23 +236,13 @@ export default function Footer({
                   hover:text-white
                 "
               >
-                <Mail
-                  size={18}
-                  strokeWidth={1.5}
-                  className="mt-0.5 shrink-0 text-[#d5a86e]"
-                />
+                <Mail size={18} strokeWidth={1.5} className="mt-0.5 shrink-0 text-[#d5a86e]" />
 
-                <span>
-                  info@wasamaperfume.com
-                </span>
+                <span>info@wasamaperfume.com</span>
               </a>
 
               <div className="flex items-start gap-3 text-sm leading-7 text-white/55">
-                <MapPin
-                  size={18}
-                  strokeWidth={1.5}
-                  className="mt-1 shrink-0 text-[#d5a86e]"
-                />
+                <MapPin size={18} strokeWidth={1.5} className="mt-1 shrink-0 text-[#d5a86e]" />
 
                 <span>{t.location}</span>
               </div>
@@ -331,11 +271,7 @@ export default function Footer({
 
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
             {legalLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="transition-colors hover:text-[#d5a86e]"
-              >
+              <Link key={link.href} href={link.href} className="transition-colors hover:text-[#d5a86e]">
                 {link.name}
               </Link>
             ))}

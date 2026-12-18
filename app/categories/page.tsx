@@ -13,7 +13,15 @@ import { prisma } from "@/lib/prisma";
 export const metadata: Metadata = {
   title: "أقسام العطور",
   description:
-    "اكتشف أقسام العطور في وسامة برفيوم وتسوق العطور الرجالية والحريمية والشرقية.",
+    "اكتشف أقسام العطور في وسامة برفيوم وتسوق العطور الرجالية والحريمية وعطور للجنسين.",
+  alternates: {
+    canonical: "/categories",
+    languages: {
+      "ar-EG": "/categories",
+      en: "/en/categories",
+      "x-default": "/categories",
+    },
+  },
 };
 
 export default async function CategoriesPage() {
@@ -98,7 +106,7 @@ export default async function CategoriesPage() {
             {/* Description */}
             <p className="mx-auto mt-5 max-w-2xl text-sm leading-8 text-neutral-600 sm:text-base">
               اختر مجموعتك المفضلة واكتشف تشكيلة مختارة من
-              العطور الرجالية والحريمية والشرقية بعناية.
+              العطور الرجالية والحريمية وللجنسين بعناية.
             </p>
           </div>
         </section>
@@ -177,7 +185,7 @@ export default async function CategoriesPage() {
                         />
 
                         {/* Top number */}
-                        <div className="absolute start-6 top-6">
+                        <div className="absolute inset-s-6 top-6">
                           <span
                             className="
                               flex h-10 w-10

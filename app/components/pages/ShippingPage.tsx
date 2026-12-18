@@ -3,7 +3,6 @@ import Link from "next/link";
 import {
   Truck,
   PackageCheck,
-  CreditCard,
   ClipboardCheck,
   MapPin,
   MessageCircle,
@@ -11,6 +10,8 @@ import {
   ArrowUpRight,
   Clock3,
   ShieldCheck,
+  Banknote,
+  PhoneCall,
 } from "lucide-react";
 
 import type { Locale } from "@/lib/translations";
@@ -32,142 +33,155 @@ export default function ShippingPage({ locale }: Props) {
         : "Hello Wasama Perfume, I have a shipping question."
     );
 
-  const content = ar
-    ? {
-        eyebrow: "SHIPPING & DELIVERY",
-        title: "طلبك في الطريق",
-        accent: "إليك بكل اهتمام.",
-        description:
-          "من لحظة إتمام طلبك لحد ما عطرك يوصل، بنوضحلك خطوات تجهيز الطلب والشحن والتوصيل.",
-        stepsLabel: "ORDER JOURNEY",
-        stepsTitle: "رحلة طلبك",
-        steps: [
-          {
-            title: "إتمام الطلب",
-            description:
-              "اختار عطورك وأدخل بيانات التوصيل وراجع إجمالي الطلب شامل الشحن.",
-          },
-          {
-            title: "الدفع مقدمًا",
-            description:
-              "حوّل قيمة الطلب بالكامل، شاملة الشحن، عبر فودافون كاش أو إنستاباي.",
-          },
-          {
-            title: "تأكيد الدفع",
-            description:
-              "ابعت صورة إثبات التحويل على واتساب. يتم تأكيد الطلب بعد مراجعة التحويل والتأكد من استلام المبلغ.",
-          },
-          {
-            title: "تجهيز وشحن الطلب",
-            description:
-              "بعد تأكيد الدفع، يبدأ تجهيز الطلب للشحن إلى عنوان التوصيل المسجل.",
-          },
-        ],
-        detailsLabel: "DELIVERY INFORMATION",
-        detailsTitle: "معلومات مهمة عن التوصيل",
-        details: [
-          {
-            title: "مناطق التوصيل",
-            description:
-              "تقدر تستفسر عن إمكانية التوصيل لمنطقتك من خلال خدمة العملاء.",
-          },
-          {
-            title: "مدة التوصيل",
-            description:
-              "تختلف مدة التوصيل حسب المحافظة والمنطقة. تواصل معانا لمعرفة التفاصيل الخاصة بعنوانك.",
-          },
-          {
-            title: "تكلفة الشحن",
-            description:
-              "بتظهر تكلفة الشحن ضمن إجمالي الطلب قبل الدفع، حسب إعدادات الشحن المتاحة.",
-          },
-          {
-            title: "متابعة الطلب",
-            description:
-              "لو محتاج تستفسر عن حالة طلبك، تواصل معانا على واتساب مع بيانات الطلب.",
-          },
-        ],
-        noticeTitle: "متى يتم تأكيد الطلب؟",
-        notice:
-          "إرسال صورة التحويل وحده لا يعني تأكيد الطلب. يتم تأكيد الطلب بعد مراجعة الدفع والتأكد من وصول المبلغ بالفعل.",
-        ctaTitle: "عندك سؤال عن الشحن؟",
-        ctaDescription:
-          "فريق وسامة جاهز يساعدك في الاستفسارات المتعلقة بالتوصيل ومتابعة الطلبات.",
-        ctaButton: "تواصل معنا على واتساب",
-        shopButton: "تسوق العطور",
-      }
-    : {
-        eyebrow: "SHIPPING & DELIVERY",
-        title: "Your order is on",
-        accent: "its way to you.",
-        description:
-          "From checkout to delivery, here's how we prepare, confirm, and ship your fragrance order.",
-        stepsLabel: "ORDER JOURNEY",
-        stepsTitle: "Your order journey",
-        steps: [
-          {
-            title: "Place your order",
-            description:
-              "Choose your fragrances, enter your delivery details, and review the total including shipping.",
-          },
-          {
-            title: "Pay in advance",
-            description:
-              "Transfer the full order amount, including shipping, via Vodafone Cash or InstaPay.",
-          },
-          {
-            title: "Payment verification",
-            description:
-              "Send your transfer screenshot via WhatsApp. Your order is confirmed only after we verify receipt of payment.",
-          },
-          {
-            title: "Preparation & shipping",
-            description:
-              "Once payment is confirmed, we begin preparing your order for shipment to your delivery address.",
-          },
-        ],
-        detailsLabel: "DELIVERY INFORMATION",
-        detailsTitle: "Important delivery information",
-        details: [
-          {
-            title: "Delivery areas",
-            description:
-              "Contact our team to check delivery availability in your area.",
-          },
-          {
-            title: "Delivery times",
-            description:
-              "Delivery times vary by governorate and location. Contact us for details about your address.",
-          },
-          {
-            title: "Shipping fees",
-            description:
-              "Shipping charges are included in the checkout total before payment, based on available shipping settings.",
-          },
-          {
-            title: "Order tracking",
-            description:
-              "For updates on your order, contact us on WhatsApp with your order details.",
-          },
-        ],
-        noticeTitle: "When is my order confirmed?",
-        notice:
-          "Sending a transfer screenshot does not automatically confirm your order. Confirmation happens only after payment has been reviewed and received.",
-        ctaTitle: "Questions about delivery?",
-        ctaDescription:
-          "Our team is here to help with shipping questions and order updates.",
-        ctaButton: "Chat on WhatsApp",
-        shopButton: "Shop Fragrances",
-      };
+
+const content = ar
+  ? {
+      eyebrow: "SHIPPING & DELIVERY",
+      title: "طلبك في الطريق",
+      accent: "إليك بكل اهتمام.",
+      description:
+        "في وسامة برفيوم بنحرص إن كل تفاصيل طلبك تكون واضحة، من تكلفة الشحن وحتى تأكيد الطلب واستلامه.",
+
+      stepsLabel: "ORDER JOURNEY",
+      stepsTitle: "رحلة طلبك",
+
+      steps: [
+        {
+          title: "اختيار المنتجات",
+          description:
+            "اختار العطور اللي بتحبها وأضفها للسلة، وبعدها أدخل بيانات التوصيل والمحافظة.",
+        },
+        {
+          title: "معرفة تكلفة الشحن",
+          description:
+            "تظهر تكلفة الشحن حسب المحافظة من خلال بوسطة، مع توضيح إجمالي المنتجات والشحن قبل تأكيد الطلب.",
+        },
+        {
+          title: "تأكيد الطلب",
+          description:
+            "فريق وسامة هيتواصل معاك لمراجعة بيانات الطلب وعنوان التوصيل وتأكيد الأوردر قبل التجهيز والشحن.",
+        },
+        {
+          title: "الشحن والدفع عند الاستلام",
+          description:
+            "بعد تأكيد الطلب، هنجهزه ونرسله عن طريق بوسطة. هتدفع إجمالي قيمة الطلب شامل الشحن عند الاستلام.",
+        },
+      ],
+
+      detailsLabel: "DELIVERY INFORMATION",
+      detailsTitle: "معلومات مهمة عن التوصيل",
+
+      details: [
+        {
+          title: "شركة الشحن",
+          description:
+            "يتم توصيل جميع الطلبات من خلال شركة بوسطة (Bosta)، حسب المناطق والمحافظات المتاحة لديها.",
+        },
+        {
+          title: "مدة التوصيل",
+          description:
+            "مدة التوصيل بتختلف حسب المحافظة والمنطقة وعنوان الاستلام، ويمكنك التواصل معانا لمعرفة المدة المتوقعة.",
+        },
+        {
+          title: "تكلفة الشحن والإجمالي",
+          description:
+            "تظهر تكلفة الشحن حسب المحافظة قبل تأكيد الطلب، مع توضيح إجمالي المنتجات وتكلفة الشحن والمبلغ النهائي المطلوب عند الاستلام.",
+        },
+        {
+          title: "متابعة الطلب",
+          description:
+            "تقدر تتواصل معانا عبر واتساب للاستفسار عن حالة طلبك أو متابعة الشحنة، مع ذكر رقم الطلب إن وجد.",
+        },
+      ],
+
+      noticeTitle: "الدفع عند الاستلام فقط",
+      notice:
+        "وسامة برفيوم بتوفر الدفع عند الاستلام فقط. مش مطلوب منك تحويل أي مبالغ مقدمًا. بعد تسجيل الطلب، فريقنا هيتواصل معاك لتأكيد الأوردر والعنوان قبل التجهيز والشحن. هتدفع إجمالي المنتجات بالإضافة إلى تكلفة الشحن الموضحة عند استلام طلبك.",
+
+      ctaTitle: "عندك سؤال عن الشحن؟",
+      ctaDescription:
+        "فريق وسامة برفيوم جاهز لمساعدتك في استفسارات التوصيل وتأكيد ومتابعة طلبك.",
+      ctaButton: "تواصل معنا على واتساب",
+      shopButton: "تسوق العطور",
+    }
+  : {
+      eyebrow: "SHIPPING & DELIVERY",
+      title: "Your order is on",
+      accent: "its way to you.",
+      description:
+        "At Wasama Perfume, we make sure every detail is clear, from shipping costs to order confirmation and delivery.",
+
+      stepsLabel: "ORDER JOURNEY",
+      stepsTitle: "Your order journey",
+
+      steps: [
+        {
+          title: "Choose your products",
+          description:
+            "Choose your favorite fragrances, add them to your cart, and enter your delivery details and governorate.",
+        },
+        {
+          title: "View shipping costs",
+          description:
+            "Shipping fees are calculated according to your governorate through Bosta. The full product and shipping total is displayed before order confirmation.",
+        },
+        {
+          title: "Order confirmation",
+          description:
+            "Our Wasama team will contact you to review your order and delivery details and confirm your order before preparation and shipping.",
+        },
+        {
+          title: "Shipping & cash on delivery",
+          description:
+            "Once confirmed, your order will be prepared and shipped through Bosta. You pay the full order total, including shipping, upon delivery.",
+        },
+      ],
+
+      detailsLabel: "DELIVERY INFORMATION",
+      detailsTitle: "Important delivery information",
+
+      details: [
+        {
+          title: "Shipping company",
+          description:
+            "All orders are delivered through Bosta, subject to the governorates and areas covered by its delivery service.",
+        },
+        {
+          title: "Delivery times",
+          description:
+            "Delivery times vary depending on your governorate, area, and delivery address. Contact us for an estimated delivery timeframe.",
+        },
+        {
+          title: "Shipping fees & total",
+          description:
+            "Shipping fees are displayed according to your governorate before order confirmation, together with the product total and final amount due upon delivery.",
+        },
+        {
+          title: "Order tracking",
+          description:
+            "You can contact us through WhatsApp to ask about your order status or shipment updates. Please provide your order number if available.",
+        },
+      ],
+
+      noticeTitle: "Cash on delivery only",
+      notice:
+        "Wasama Perfume accepts cash on delivery only. No advance payment or bank transfer is required. After you place your order, our team will contact you to confirm your order and delivery address before preparation and shipping. You pay the full product total plus the displayed shipping fee when your order arrives.",
+
+      ctaTitle: "Questions about delivery?",
+      ctaDescription:
+        "Our Wasama Perfume team is ready to help with shipping questions, order confirmation, and tracking.",
+      ctaButton: "Chat on WhatsApp",
+      shopButton: "Shop Fragrances",
+    };
 
   const stepIcons = [
     ClipboardCheck,
-    CreditCard,
-    ShieldCheck,
+    Banknote,
+    PhoneCall,
     PackageCheck,
   ];
 
-  const detailIcons = [MapPin, Clock3, Truck, MessageCircle];
+  const detailIcons = [Truck, Clock3, MapPin, MessageCircle];
 
   return (
     <main
@@ -212,6 +226,7 @@ export default function ShippingPage({ locale }: Props) {
             <p className="mb-5 text-xs font-bold tracking-[0.2em] text-[#b8844f]">
               {content.stepsLabel}
             </p>
+
             <h2 className="text-3xl font-extrabold sm:text-4xl">
               {content.stepsTitle}
             </h2>
@@ -230,14 +245,16 @@ export default function ShippingPage({ locale }: Props) {
                     <div className="flex h-14 w-14 items-center justify-center bg-[#faf4eb] text-[#b8844f]">
                       <Icon size={26} strokeWidth={1.5} />
                     </div>
+
                     <span className="text-sm font-bold text-[#c9b69e]">
-                      0{index + 1}
+                      {String(index + 1).padStart(2, "0")}
                     </span>
                   </div>
 
                   <h3 className="mb-4 text-lg font-bold">
                     {step.title}
                   </h3>
+
                   <p className="text-sm leading-8 text-[#746d65]">
                     {step.description}
                   </p>
@@ -257,6 +274,7 @@ export default function ShippingPage({ locale }: Props) {
             <p className="mb-5 text-xs font-bold tracking-[0.2em] text-[#b8844f]">
               {content.detailsLabel}
             </p>
+
             <h2 className="text-3xl font-extrabold leading-[1.4] sm:text-4xl">
               {content.detailsTitle}
             </h2>
@@ -279,6 +297,7 @@ export default function ShippingPage({ locale }: Props) {
                     <h3 className="mb-3 text-lg font-bold">
                       {detail.title}
                     </h3>
+
                     <p className="text-sm leading-8 text-[#746d65]">
                       {detail.description}
                     </p>
@@ -294,10 +313,12 @@ export default function ShippingPage({ locale }: Props) {
               size={27}
               className="shrink-0 text-[#b8844f]"
             />
+
             <div>
               <h3 className="mb-3 text-lg font-bold">
                 {content.noticeTitle}
               </h3>
+
               <p className="text-sm leading-8 text-[#746d65]">
                 {content.notice}
               </p>

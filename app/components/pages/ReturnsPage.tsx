@@ -36,172 +36,193 @@ export default function ReturnsPage({ locale }: Props) {
     ? {
         eyebrow: "RETURNS & EXCHANGES",
         title: "رضاك يهمنا.",
-        accent: "وإحنا هنا نساعدك.",
+        accent: "وحقك محفوظ معانا.",
         description:
-          "لو واجهتك مشكلة في طلبك أو محتاج تستفسر عن الاستبدال والاسترجاع، تقدر تتواصل مع فريق وسامة لمراجعة طلبك وتوضيح الخيارات المتاحة.",
-        introLabel: "OUR APPROACH",
-        introTitle: "تجربة شراء باهتمام حتى بعد الاستلام.",
+          "في وسامة برفيوم بنحرص إن تجربتك تكون مميزة. ولو احتجت استبدال أو استرجاع طلبك، وفرنالك سياسة واضحة وإجراءات بسيطة تضمن حقك.",
+        introLabel: "OUR COMMITMENT",
+        introTitle: "ثقتك في وسامة مسؤوليتنا.",
         introDescription:
-          "بنحرص على متابعة استفسارات العملاء المتعلقة بالطلبات، ومراجعة كل طلب استبدال أو استرجاع وفق السياسة المعتمدة والحقوق القانونية المطبقة.",
+          "بنلتزم بمراجعة طلبات الاستبدال والاسترجاع بكل اهتمام، وتقديم الحل المناسب وفق السياسة الموضحة أدناه، مع الحفاظ على حقوق المستهلك المقررة قانونًا.",
+
         stepsLabel: "HOW IT WORKS",
         stepsTitle: "إزاي تقدم طلب استبدال أو استرجاع؟",
         steps: [
           {
             title: "تواصل معانا",
             description:
-              "ابعت رسالة على واتساب ووضح إنك محتاج تستفسر عن استبدال أو استرجاع.",
+              "تواصل مع فريق وسامة عبر واتساب خلال 7 أيام من تاريخ استلام الطلب.",
           },
           {
             title: "ابعت بيانات الطلب",
             description:
-              "شارك رقم الطلب وتفاصيل المنتج والمشكلة، مع صور توضيحية لو متاحة.",
+              "ابعت رقم الطلب واسم المنتج وسبب الاستبدال أو الاسترجاع، مع صور توضيحية عند الحاجة.",
           },
           {
-            title: "مراجعة الحالة",
+            title: "مراجعة الطلب",
             description:
-              "فريق وسامة هيراجع التفاصيل ويوضحلك الإجراءات والخيارات المتاحة.",
+              "هنراجع تفاصيل طلبك ونحدد الإجراء المناسب وفق سياسة الاستبدال والاسترجاع.",
           },
           {
-            title: "استكمال الإجراءات",
+            title: "تنفيذ الطلب",
             description:
-              "لو الطلب مؤهل للاستبدال أو الاسترجاع، هنوضحلك خطوات التنفيذ والتنسيق اللازمة.",
+              "بعد مراجعة الطلب، هنتواصل معاك لتنسيق إجراءات الاستبدال أو الاسترجاع.",
           },
         ],
-        infoLabel: "IMPORTANT INFORMATION",
-        infoTitle: "معلومات مهمة قبل تقديم الطلب",
+
+        infoLabel: "RETURN POLICY",
+        infoTitle: "سياسة الاستبدال والاسترجاع",
         info: [
           {
-            title: "احتفظ ببيانات طلبك",
+            title: "مدة الاستبدال والاسترجاع",
             description:
-              "رقم الطلب وتفاصيل المنتج بيساعدونا نراجع طلبك بشكل أسرع.",
+              "يمكنك طلب الاستبدال أو الاسترجاع خلال 7 أيام من تاريخ استلام الطلب.",
           },
           {
-            title: "حالة المنتج والعبوة",
+            title: "تكلفة شحن الإرجاع",
             description:
-              "قد تؤثر حالة المنتج والعبوة على الخيارات المتاحة، وفق السياسة المعتمدة والقانون.",
+              "في حالة رغبتك في إرجاع الطلب دون وجود خطأ من المتجر، يتحمل العميل تكلفة شحن الإرجاع.",
           },
           {
-            title: "المنتج غير المطابق أو التالف",
+            title: "المنتج التالف أو غير المطابق",
             description:
-              "لو استلمت منتجًا تالفًا أو مختلفًا عن المطلوب، بلغنا بالتفاصيل والصور المتاحة.",
+              "لو استلمت منتجًا تالفًا أو مختلفًا عن طلبك، تواصل معانا لمراجعة الحالة، وتتحمل وسامة تكلفة الشحن اللازمة لمعالجة المشكلة.",
           },
           {
-            title: "المدة والتكاليف",
+            title: "حالة المنتج",
             description:
-              "المدد والتكاليف المطبقة على الاستبدال والاسترجاع يتم توضيحها وفق السياسة المعتمدة والحالة.",
+              "تتم مراجعة حالة المنتج وسبب طلب الاسترجاع أو الاستبدال وفقًا لطبيعة الحالة والحقوق القانونية المقررة للمستهلك.",
           },
         ],
-        noticeTitle: "ملاحظة مهمة",
+
+        noticeTitle: "لو استلمت عبوة مكسورة أو تالفة",
         notice:
-          "المعلومات المعروضة هنا توضح طريقة التواصل ومراجعة الطلبات، ولا تمثل سياسة نهائية تحدد مدد الاسترجاع أو رسومه أو الاستثناءات. يجب نشر الشروط التفصيلية المعتمدة بما يتوافق مع حقوق المستهلك.",
+          "تواصل معانا عبر واتساب ووضح المشكلة، ويفضل إرسال صور للمنتج والعبوة لمساعدتنا في مراجعة الحالة بسرعة. هنتولى متابعة المشكلة وتنسيق الحل المناسب، بما في ذلك الاستبدال أو الاسترجاع وفقًا للحالة.",
+
         faqLabel: "COMMON QUESTIONS",
         faqTitle: "أسئلة شائعة",
         faqs: [
           {
-            question: "إزاي أطلب استبدال أو استرجاع؟",
+            question: "خلال كام يوم أقدر أطلب استرجاع أو استبدال؟",
             answer:
-              "تواصل معانا على واتساب، وابعت رقم الطلب وسبب الطلب والتفاصيل المتاحة.",
+              "تقدر تقدم طلب الاسترجاع أو الاستبدال خلال 7 أيام من تاريخ استلام الطلب.",
           },
           {
-            question: "لو المنتج وصل تالف أعمل إيه؟",
+            question: "مين بيتحمل تكلفة شحن الإرجاع؟",
             answer:
-              "تواصل معانا ووضح المشكلة، ويفضل إرسال صور للمنتج والعبوة للمساعدة في مراجعة الحالة.",
+              "في حالة تغيير الرأي أو إرجاع الطلب دون وجود خطأ من المتجر، يتحمل العميل تكلفة شحن الإرجاع. أما لو المنتج تالف أو غير مطابق للطلب، تتحمل وسامة تكلفة الشحن.",
           },
           {
-            question: "هل ممكن أسترجع عطر بعد فتحه؟",
+            question: "إيه اللي أعمله لو المنتج وصل مكسور؟",
             answer:
-              "ده بيتحدد حسب حالة المنتج وسبب الاسترجاع والسياسة المعتمدة والحقوق القانونية المطبقة. تواصل معانا لمراجعة حالتك.",
+              "تواصل معانا عبر واتساب، وابعت صور واضحة للمنتج والعبوة إن أمكن، وهنراجع الحالة ونتولى تنسيق الحل المناسب.",
+          },
+          {
+            question: "إزاي أتابع طلب الاسترجاع أو الاستبدال؟",
+            answer:
+              "تواصل مع فريق خدمة العملاء على واتساب، وشارك رقم الطلب علشان نقدر نتابع معاك.",
           },
         ],
+
         ctaTitle: "محتاج مساعدة في طلبك؟",
         ctaDescription:
-          "تواصل مع فريق وسامة على واتساب، وهنساعدك تعرف الخطوات المناسبة لحالتك.",
+          "فريق وسامة جاهز يساعدك في طلبات الاستبدال والاسترجاع، ويجاوب على كل استفساراتك.",
         ctaButton: "تواصل عبر واتساب",
         shopButton: "العودة للتسوق",
       }
     : {
         eyebrow: "RETURNS & EXCHANGES",
         title: "Your satisfaction matters.",
-        accent: "We're here to help.",
+        accent: "Your rights come first.",
         description:
-          "If there's an issue with your order or you have questions about returns and exchanges, our team can review your request and explain the available options.",
-        introLabel: "OUR APPROACH",
-        introTitle: "Thoughtful service beyond delivery.",
+          "At Wasama Perfume, we want you to enjoy every purchase. If you need to return or exchange an order, our clear policy makes the process simple.",
+
+        introLabel: "OUR COMMITMENT",
+        introTitle: "Your trust is our responsibility.",
         introDescription:
-          "We review customer inquiries about orders and return or exchange requests in accordance with our approved policy and applicable consumer rights.",
+          "We carefully review every return and exchange request and provide the appropriate solution according to our policy and applicable consumer protection rights.",
+
         stepsLabel: "HOW IT WORKS",
         stepsTitle: "How to request a return or exchange",
         steps: [
           {
             title: "Contact our team",
             description:
-              "Message us on WhatsApp and let us know you'd like to request a return or exchange.",
+              "Contact Wasama Perfume through WhatsApp within 7 days of receiving your order.",
           },
           {
-            title: "Share order details",
+            title: "Share your order details",
             description:
-              "Provide your order number, product details, and the issue, along with photos if available.",
+              "Provide your order number, product name, reason for the request, and photos if necessary.",
           },
           {
             title: "Request review",
             description:
-              "Our team will review your information and explain the available options and procedures.",
+              "Our team will review your request and determine the appropriate next steps.",
           },
           {
-            title: "Next steps",
+            title: "Complete the process",
             description:
-              "If your request qualifies, we'll explain the process and coordinate the necessary arrangements.",
+              "After reviewing your request, we will contact you to coordinate the return or exchange.",
           },
         ],
-        infoLabel: "IMPORTANT INFORMATION",
-        infoTitle: "Before submitting a request",
+
+        infoLabel: "RETURN POLICY",
+        infoTitle: "Return and exchange policy",
         info: [
           {
-            title: "Keep your order details",
+            title: "Return and exchange period",
             description:
-              "Your order number and product information help us review your request.",
+              "You can request a return or exchange within 7 days of receiving your order.",
           },
           {
-            title: "Product and packaging condition",
+            title: "Return shipping costs",
             description:
-              "The condition of the product and packaging may affect available options under the approved policy and applicable law.",
+              "If you decide to return an order without an error on our part, the customer is responsible for return shipping costs.",
           },
           {
-            title: "Damaged or incorrect items",
+            title: "Damaged or incorrect products",
             description:
-              "If your item arrives damaged or incorrect, contact us with details and any available photos.",
+              "If you receive a damaged or incorrect product, contact us for a review. Wasama covers the necessary shipping costs to resolve the issue.",
           },
           {
-            title: "Timeframes and costs",
+            title: "Product condition",
             description:
-              "Applicable return and exchange timeframes and costs depend on the approved policy and the circumstances.",
+              "The product condition and reason for the return or exchange will be reviewed according to the circumstances and applicable consumer rights.",
           },
         ],
-        noticeTitle: "Important notice",
+
+        noticeTitle: "What if my package arrives damaged?",
         notice:
-          "This page explains how to contact us and request a review. It is not a finalized policy specifying return periods, fees, or exceptions. Detailed terms must be published in accordance with applicable consumer rights.",
+          "Contact us through WhatsApp and explain the issue. Photos of the product and packaging are helpful when available. Our team will review the case and coordinate an appropriate solution, including a replacement or return where applicable.",
+
         faqLabel: "COMMON QUESTIONS",
         faqTitle: "Frequently asked questions",
         faqs: [
           {
-            question: "How do I request a return or exchange?",
+            question: "How long do I have to request a return or exchange?",
             answer:
-              "Contact us on WhatsApp with your order number, the reason for your request, and relevant details.",
+              "You can request a return or exchange within 7 days of receiving your order.",
           },
           {
-            question: "What if my item arrives damaged?",
+            question: "Who pays for return shipping?",
             answer:
-              "Contact our team with a description of the issue and, if possible, photos of the item and packaging.",
+              "For change-of-mind returns or returns not caused by an error on our part, the customer covers return shipping. If the product is damaged or incorrect, Wasama covers the shipping costs.",
           },
           {
-            question: "Can I return an opened fragrance?",
+            question: "What if my product arrives broken?",
             answer:
-              "Eligibility depends on the product's condition, the reason for return, our approved policy, and applicable consumer rights. Contact us to review your case.",
+              "Contact us through WhatsApp and send clear photos of the product and packaging if possible. We will review the case and coordinate an appropriate solution.",
+          },
+          {
+            question: "How can I follow up on my request?",
+            answer:
+              "Contact our customer service team through WhatsApp and share your order number so we can assist you.",
           },
         ],
+
         ctaTitle: "Need help with your order?",
         ctaDescription:
-          "Reach out to our team on WhatsApp and we'll help you understand the next steps.",
+          "Our Wasama team is ready to assist you with returns and exchanges and answer your questions.",
         ctaButton: "Chat on WhatsApp",
         shopButton: "Continue Shopping",
       };
@@ -215,9 +236,9 @@ export default function ReturnsPage({ locale }: Props) {
 
   const infoIcons = [
     ClipboardList,
+    ArrowLeftRight,
     PackageCheck,
     ShieldCheck,
-    ArrowLeftRight,
   ];
 
   return (

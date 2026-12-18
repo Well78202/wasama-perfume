@@ -30,12 +30,12 @@ export default async function Categories({ locale }: CategoriesProps) {
     where: {
       isActive: true,
       slug: {
-        in: ["men", "women", "oriental"],
+        in: ["men", "women", "unisex"],
       },
     },
   });
 
-  const categoryOrder = ["men", "women", "oriental"];
+  const categoryOrder = ["men", "women", "unisex"];
 
   const categories: CategoryCard[] = dbCategories
     .sort((a: Category, b: Category) => categoryOrder.indexOf(a.slug) - categoryOrder.indexOf(b.slug))

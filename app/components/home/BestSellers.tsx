@@ -63,6 +63,9 @@ export default async function BestSellers({
         ? Number(product.oldPrice)
         : undefined,
 
+    volume: product.volume,
+
+
     badge: isArabic
       ? "الأكثر مبيعًا"
       : "BEST SELLER",

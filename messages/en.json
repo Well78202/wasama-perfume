@@ -4,7 +4,7 @@
     "products": "All Perfumes",
     "men": "Men",
     "women": "Women",
-    "oriental": "Oriental Perfumes",
+    "unisex": "Unisex Perfumes",
     "brands": "Brands",
     "offers": "Offers",
     "search": "Search for your favorite perfume...",
@@ -38,8 +38,8 @@
   "menDescription": "Bold and elegant fragrances with a distinctive presence",
   "women": "Women's Perfumes",
   "womenDescription": "Refined fragrances with captivating feminine notes",
-  "oriental": "Oriental Perfumes",
-  "orientalDescription": "Oud, amber and musk with a luxurious oriental soul",
+  "unisex": "Unisex Perfumes",
+  "unisexDescription": "Diverse fragrances suitable for all tastes",
   "niche": "Niche Perfumes",
   "nicheDescription": "Exceptional compositions created for fragrance lovers",
   "explore": "Explore Collection"
@@ -50,13 +50,7 @@
   "description": "Discover our most requested fragrances and customer favorites.",
   "viewAll": "View All Perfumes"
 },
-"Collections": {
-  "eyebrow": "FEATURED COLLECTION",
-  "title": "The Spirit of the East",
-  "highlight": "In Every Note",
-  "description": "Discover a luxurious selection of oriental fragrances blending oud, amber and musk for an unforgettable presence.",
-  "cta": "Explore Collection"
-},
+
 "NewArrivals": {
   "eyebrow": "JUST ARRIVED",
   "title": "New Arrivals",
@@ -103,7 +97,7 @@
   "allProducts": "All Perfumes",
   "men": "Men's Perfumes",
   "women": "Women's Perfumes",
-  "oriental": "Oriental Perfumes",
+  "unisex": "Unisex Perfumes",
   "offers": "Offers",
 
   "help": "Customer Care",

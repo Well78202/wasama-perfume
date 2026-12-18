@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
@@ -10,9 +9,7 @@ type NewArrivalsProps = {
   locale: Locale;
 };
 
-export default async function NewArrivals({
-  locale,
-}: NewArrivalsProps) {
+export default async function NewArrivals({ locale }: NewArrivalsProps) {
   const t = getMessages(locale).NewArrivals;
 
   const isArabic = locale === "ar";
@@ -45,22 +42,17 @@ export default async function NewArrivals({
   // ================= FORMAT PRODUCTS =================
 
   const products = dbProducts.map((product) => ({
-    name: isArabic
-      ? product.nameAr
-      : product.nameEn,
+    name: isArabic ? product.nameAr : product.nameEn,
 
     slug: product.slug,
 
-    image:
-      product.images[0]?.url ??
-      "/images/products/placeholder.jpg",
+    image: product.images[0]?.url ?? "/images/products/placeholder.jpg",
 
     price: Number(product.price),
 
-    oldPrice:
-      product.oldPrice !== null
-        ? Number(product.oldPrice)
-        : undefined,
+    oldPrice: product.oldPrice !== null ? Number(product.oldPrice) : undefined,
+
+    volume: product.volume,
 
     badge: isArabic ? "وصل حديثًا" : "NEW",
   }));
@@ -68,22 +60,15 @@ export default async function NewArrivals({
   return (
     <section className="overflow-hidden bg-[#fffaf3] py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-360 px-5 lg:px-8">
-
         {/* ================= HEADING ================= */}
 
         <div className="mb-10 flex items-end justify-between gap-6 lg:mb-12">
           <div className="max-w-2xl">
-            <p className="mb-3 text-xs font-bold tracking-[0.2em] text-[#a66d36]">
-              {t.eyebrow}
-            </p>
+            <p className="mb-3 text-xs font-bold tracking-[0.2em] text-[#a66d36]">{t.eyebrow}</p>
 
-            <h2 className="text-3xl font-extrabold text-[#171717] sm:text-4xl lg:text-5xl">
-              {t.title}
-            </h2>
+            <h2 className="text-3xl font-extrabold text-[#171717] sm:text-4xl lg:text-5xl">{t.title}</h2>
 
-            <p className="mt-4 max-w-xl leading-7 text-neutral-600">
-              {t.description}
-            </p>
+            <p className="mt-4 max-w-xl leading-7 text-neutral-600">{t.description}</p>
           </div>
 
           {/* DESKTOP VIEW ALL */}
@@ -105,9 +90,7 @@ export default async function NewArrivals({
             <ArrowIcon
               size={17}
               className={`transition-transform duration-300 ${
-                isArabic
-                  ? "group-hover:-translate-x-1"
-                  : "group-hover:translate-x-1"
+                isArabic ? "group-hover:-translate-x-1" : "group-hover:translate-x-1"
               }`}
             />
           </Link>
@@ -116,16 +99,11 @@ export default async function NewArrivals({
         {/* ================= NEW ARRIVALS SLIDER ================= */}
 
         {products.length > 0 ? (
-          <NewArrivalsSlider
-            locale={locale}
-            products={products}
-          />
+          <NewArrivalsSlider locale={locale} products={products} />
         ) : (
           <div className="flex min-h-60 items-center justify-center border border-[#eadfce] bg-white px-6 text-center">
             <p className="text-sm text-neutral-500 sm:text-base">
-              {isArabic
-                ? "لا توجد منتجات متاحة حاليًا."
-                : "No products are available yet."}
+              {isArabic ? "لا توجد منتجات متاحة حاليًا." : "No products are available yet."}
             </p>
           </div>
         )}

@@ -1,4 +1,3 @@
-
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -15,9 +14,7 @@ type CategoryPageProps = {
 
 // ================= SEO METADATA =================
 
-export async function generateMetadata({
-  params,
-}: CategoryPageProps): Promise<Metadata> {
+export async function generateMetadata({ params }: CategoryPageProps): Promise<Metadata> {
   const { slug } = await params;
 
   const category = await prisma.category.findUnique({
@@ -44,9 +41,7 @@ export async function generateMetadata({
   return {
     title: category.nameAr,
 
-    description:
-      category.descriptionAr ??
-      `تسوق ${category.nameAr} من وسامة برفيوم.`,
+    description: category.descriptionAr ?? `تسوق ${category.nameAr} من وسامة برفيوم.`,
 
     alternates: {
       canonical: `/categories/${encodeURIComponent(slug)}`,
@@ -61,9 +56,7 @@ export async function generateMetadata({
 
 // ================= CATEGORY PAGE =================
 
-export default async function CategoryPage({
-  params,
-}: CategoryPageProps) {
+export default async function CategoryPage({ params }: CategoryPageProps) {
   const { slug } = await params;
 
   const category = await prisma.category.findUnique({
@@ -128,13 +121,9 @@ export default async function CategoryPage({
           />
 
           <div className="relative mx-auto max-w-360 px-5 py-16 text-center sm:py-20 lg:px-8 lg:py-24">
-            <p className="mb-4 text-xs font-bold tracking-[0.25em] text-[#d5a86e]">
-              وسامة برفيوم
-            </p>
+            <p className="mb-4 text-xs font-bold tracking-[0.25em] text-[#d5a86e]">وسامة برفيوم</p>
 
-            <h1 className="text-4xl font-extrabold text-white sm:text-5xl lg:text-6xl">
-              {category.nameAr}
-            </h1>
+            <h1 className="text-4xl font-extrabold text-white sm:text-5xl lg:text-6xl">{category.nameAr}</h1>
 
             {category.descriptionAr && (
               <p className="mx-auto mt-5 max-w-2xl text-sm leading-8 text-white/60 sm:text-base">
@@ -151,20 +140,13 @@ export default async function CategoryPage({
             {/* TOP BAR */}
             <div className="mb-10 flex items-end justify-between gap-5 border-b border-black/10 pb-5">
               <div>
-                <p className="text-xs font-bold tracking-[0.15em] text-[#a66d36]">
-                  المجموعة
-                </p>
+                <p className="text-xs font-bold tracking-[0.15em] text-[#a66d36]">المجموعة</p>
 
-                <h2 className="mt-2 text-2xl font-extrabold text-[#171717] sm:text-3xl">
-                  {category.nameAr}
-                </h2>
+                <h2 className="mt-2 text-2xl font-extrabold text-[#171717] sm:text-3xl">{category.nameAr}</h2>
               </div>
 
               <p className="shrink-0 text-sm text-neutral-500">
-                <span className="font-bold text-[#171717]">
-                  {category.products.length}
-                </span>{" "}
-                منتج
+                <span className="font-bold text-[#171717]">{category.products.length}</span> منتج
               </p>
             </div>
 
@@ -180,22 +162,15 @@ export default async function CategoryPage({
 
                       slug: product.slug,
 
-                      image:
-                        product.images[0]?.url ??
-                        "/images/products/placeholder.jpg",
+                      image: product.images[0]?.url ?? "/images/products/placeholder.jpg",
 
                       price: Number(product.price),
 
-                      oldPrice:
-                        product.oldPrice !== null
-                          ? Number(product.oldPrice)
-                          : undefined,
+                      oldPrice: product.oldPrice !== null ? Number(product.oldPrice) : undefined,
 
-                      badge: product.isBestSeller
-                        ? "الأكثر مبيعًا"
-                        : product.isFeatured
-                          ? "مميز"
-                          : undefined,
+                      volume: product.volume,
+
+                      badge: product.isBestSeller ? "الأكثر مبيعًا" : product.isFeatured ? "مميز" : undefined,
                     }}
                   />
                 ))}
@@ -203,13 +178,9 @@ export default async function CategoryPage({
             ) : (
               <div className="flex min-h-80 items-center justify-center rounded-2xl border border-[#e5d8c8] bg-[#f8f0e6] px-6 text-center">
                 <div>
-                  <h2 className="text-xl font-extrabold text-[#171717]">
-                    لا توجد منتجات حاليًا
-                  </h2>
+                  <h2 className="text-xl font-extrabold text-[#171717]">لا توجد منتجات حاليًا</h2>
 
-                  <p className="mt-2 text-sm text-neutral-500">
-                    سيتم إضافة منتجات جديدة إلى هذه المجموعة قريبًا.
-                  </p>
+                  <p className="mt-2 text-sm text-neutral-500">سيتم إضافة منتجات جديدة إلى هذه المجموعة قريبًا.</p>
                 </div>
               </div>
             )}

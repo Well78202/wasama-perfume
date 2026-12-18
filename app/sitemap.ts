@@ -16,7 +16,7 @@ function localizedEntry(
   priority = 0.7
 ): MetadataRoute.Sitemap {
   const arUrl = `${SITE_URL}${path}`;
-  const enUrl = `${SITE_URL}/en${path}`;
+  const enUrl = path === "/" ? `${SITE_URL}/en` : `${SITE_URL}/en${path}`;
 
   const common = {
     lastModified,
@@ -77,8 +77,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const staticPages: MetadataRoute.Sitemap = [
     ...localizedEntry("/", now, "daily", 1),
-
     ...localizedEntry("/products", now, "daily", 0.9),
+    ...localizedEntry("/categories", now, "weekly", 0.8),
+    ...localizedEntry("/about", now, "monthly", 0.5),
+    ...localizedEntry("/contact", now, "monthly", 0.5),
+    ...localizedEntry("/shipping", now, "monthly", 0.4),
+    ...localizedEntry("/returns", now, "monthly", 0.4),
+    ...localizedEntry("/privacy-policy", now, "monthly", 0.3),
+    ...localizedEntry("/terms", now, "monthly", 0.3),
+    ...localizedEntry("/offers", now, "weekly", 0.7),
   ];
 
   // ================= PRODUCT PAGES =================
@@ -103,27 +110,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     )
   );
 
-  // ================= OFFERS PAGES =================
-
-  const offersCategory = categories.find(
-    (category) => category.slug === "offers"
-  );
-
-  const offersPages: MetadataRoute.Sitemap = offersCategory
-    ? localizedEntry(
-        "/offers",
-        offersCategory.updatedAt,
-        "weekly",
-        0.8
-      )
-    : [];
-
   // ================= FINAL SITEMAP =================
 
   return [
     ...staticPages,
     ...productPages,
     ...categoryPages,
-    ...offersPages,
   ];
 }

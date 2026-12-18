@@ -50,6 +50,13 @@ export default async function OrdersPage() {
 
     // ORDER STATUS
     status: order.status,
+    bostaCityId: order.bostaCityId,
+    bostaDistrictId: order.bostaDistrictId,
+    bostaZoneId: order.bostaZoneId,
+    bostaShipmentId: order.bostaShipmentId,
+    bostaTrackingNumber: order.bostaTrackingNumber,
+    bostaShipmentStatus: order.bostaShipmentStatus,
+    bostaError: order.bostaError,
 
     // TOTALS
     subtotal: Number(order.subtotal),

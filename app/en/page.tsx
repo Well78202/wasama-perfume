@@ -5,7 +5,6 @@ import SiteLayout from "../components/layout/SiteLayout";
 import Hero from "../components/home/Hero";
 import Categories from "../components/home/Categories";
 import BestSellers from "../components/home/BestSellers";
-import Collections from "../components/home/Collections";
 import NewArrivals from "../components/home/NewArrivals";
 import Features from "../components/home/Features";
 import Contact from "../components/home/Contact";
@@ -33,7 +32,6 @@ export default function EnglishHomePage() {
         <Hero locale="en" />
         <BestSellers locale="en" />
         <Categories locale="en" />
-        <Collections locale="en" />
         <NewArrivals locale="en" />
         <Features locale="en" />
         <Contact locale="en" />

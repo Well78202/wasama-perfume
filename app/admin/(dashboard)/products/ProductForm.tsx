@@ -1,15 +1,10 @@
-
 "use client";
 
 import { useActionState } from "react";
 import Link from "next/link";
 import { Save, ArrowRight, PackagePlus } from "lucide-react";
 
-import {
-  createProduct,
-  updateProduct,
-  type ProductFormState,
-} from "./actions";
+import { createProduct, updateProduct, type ProductFormState } from "./actions";
 
 import ProductImages from "./ProductImages";
 
@@ -32,6 +27,7 @@ export type EditableProduct = {
   metaDescriptionEn: string | null;
   price: string;
   oldPrice: string | null;
+  volume: number | null;
   categoryId: string;
   isActive: boolean;
   isFeatured: boolean;
@@ -51,27 +47,15 @@ const initialState: ProductFormState = {
 const inputClass =
   "mt-2 h-12 w-full min-w-0 rounded-xl border border-neutral-200 bg-[#faf9f7] px-4 text-sm outline-none transition focus:border-[#a66d36]";
 
-const labelClass =
-  "block min-w-0 text-sm font-bold text-[#171411]";
+const labelClass = "block min-w-0 text-sm font-bold text-[#171411]";
 
-export default function ProductForm({
-  categories,
-  product,
-}: Props) {
-  const action = product
-    ? updateProduct.bind(null, product.id)
-    : createProduct;
+export default function ProductForm({ categories, product }: Props) {
+  const action = product ? updateProduct.bind(null, product.id) : createProduct;
 
-  const [state, formAction, pending] = useActionState(
-    action,
-    initialState
-  );
+  const [state, formAction, pending] = useActionState(action, initialState);
 
   return (
-    <main
-      dir="rtl"
-      className="mx-auto max-w-4xl pb-24 sm:pb-8"
-    >
+    <main dir="rtl" className="mx-auto max-w-4xl pb-24 sm:pb-8">
       {/* Page Header */}
       <div className="mb-7">
         <Link
@@ -88,13 +72,9 @@ export default function ProductForm({
           </div>
 
           <div>
-            <h1 className="text-2xl font-extrabold sm:text-3xl">
-              {product ? "تعديل المنتج" : "إضافة منتج جديد"}
-            </h1>
+            <h1 className="text-2xl font-extrabold sm:text-3xl">{product ? "تعديل المنتج" : "إضافة منتج جديد"}</h1>
 
-            <p className="mt-1 text-xs text-neutral-500">
-              أدخل بيانات المنتج بالعربي والإنجليزي
-            </p>
+            <p className="mt-1 text-xs text-neutral-500">أدخل بيانات المنتج بالعربي والإنجليزي</p>
           </div>
         </div>
       </div>
@@ -102,9 +82,7 @@ export default function ProductForm({
       <form action={formAction} className="space-y-5">
         {/* Basic Information */}
         <section className="rounded-2xl border border-black/5 bg-white p-4 sm:p-7">
-          <h2 className="mb-6 text-lg font-extrabold">
-            المعلومات الأساسية
-          </h2>
+          <h2 className="mb-6 text-lg font-extrabold">المعلومات الأساسية</h2>
 
           <div className="grid gap-5 sm:grid-cols-2">
             <label className={labelClass}>
@@ -184,19 +162,13 @@ export default function ProductForm({
         {/* SEO Settings */}
         <section className="rounded-2xl border border-black/5 bg-white p-4 sm:p-7">
           <div className="mb-6">
-            <h2 className="text-lg font-extrabold">
-              تحسين محركات البحث SEO
-            </h2>
-            <p className="mt-1 text-xs text-neutral-500">
-              إعدادات ظهور المنتج في نتائج بحث Google بالعربي والإنجليزي
-            </p>
+            <h2 className="text-lg font-extrabold">تحسين محركات البحث SEO</h2>
+            <p className="mt-1 text-xs text-neutral-500">إعدادات ظهور المنتج في نتائج بحث Google بالعربي والإنجليزي</p>
           </div>
 
           <div className="grid gap-6 sm:grid-cols-2">
             <div className="space-y-4">
-              <h3 className="font-bold text-[#a66d36]">
-                SEO بالعربي
-              </h3>
+              <h3 className="font-bold text-[#a66d36]">SEO بالعربي</h3>
 
               <label className={labelClass}>
                 عنوان SEO بالعربي
@@ -215,9 +187,7 @@ export default function ProductForm({
                   name="metaDescriptionAr"
                   rows={4}
                   maxLength={500}
-                  defaultValue={
-                    product?.metaDescriptionAr ?? ""
-                  }
+                  defaultValue={product?.metaDescriptionAr ?? ""}
                   className={`${inputClass} h-auto py-3`}
                   placeholder="وصف مختصر وجذاب للمنتج..."
                 />
@@ -225,9 +195,7 @@ export default function ProductForm({
             </div>
 
             <div className="space-y-4">
-              <h3 className="font-bold text-[#a66d36]">
-                English SEO
-              </h3>
+              <h3 className="font-bold text-[#a66d36]">English SEO</h3>
 
               <label className={labelClass}>
                 English SEO Title
@@ -248,9 +216,7 @@ export default function ProductForm({
                   rows={4}
                   dir="ltr"
                   maxLength={500}
-                  defaultValue={
-                    product?.metaDescriptionEn ?? ""
-                  }
+                  defaultValue={product?.metaDescriptionEn ?? ""}
                   className={`${inputClass} h-auto py-3`}
                   placeholder="Discover this fragrance..."
                 />
@@ -261,9 +227,7 @@ export default function ProductForm({
 
         {/* Prices */}
         <section className="rounded-2xl border border-black/5 bg-white p-4 sm:p-7">
-          <h2 className="mb-6 text-lg font-extrabold">
-            الأسعار
-          </h2>
+          <h2 className="mb-6 text-lg font-extrabold">الأسعار</h2>
 
           <div className="grid gap-5 sm:grid-cols-2">
             <label className={labelClass}>
@@ -280,6 +244,24 @@ export default function ProductForm({
                 className={inputClass}
                 placeholder="500"
               />
+            </label>
+
+            <label className={labelClass}>
+              حجم العطر (مللي)
+              <input
+                name="volume"
+                type="number"
+                min="1"
+                max="10000"
+                step="1"
+                dir="ltr"
+                defaultValue={product?.volume ?? ""}
+                className={inputClass}
+                placeholder="100"
+              />
+              <span className="mt-1 block text-xs font-normal text-neutral-500">
+                مثال: 30 أو 50 أو 100 مل — اتركه فارغًا إذا لم يكن محددًا
+              </span>
             </label>
 
             <label className={labelClass}>
@@ -301,25 +283,15 @@ export default function ProductForm({
 
         {/* Category */}
         <section className="rounded-2xl border border-black/5 bg-white p-4 sm:p-7">
-          <h2 className="mb-6 text-lg font-extrabold">
-            التصنيف
-          </h2>
+          <h2 className="mb-6 text-lg font-extrabold">التصنيف</h2>
 
           <label className={labelClass}>
             التصنيف *
-            <select
-              name="categoryId"
-              required
-              defaultValue={product?.categoryId ?? ""}
-              className={inputClass}
-            >
+            <select name="categoryId" required defaultValue={product?.categoryId ?? ""} className={inputClass}>
               <option value="">اختر التصنيف</option>
 
               {categories.map((category) => (
-                <option
-                  key={category.id}
-                  value={category.id}
-                >
+                <option key={category.id} value={category.id}>
                   {category.nameAr}
                 </option>
               ))}
@@ -328,15 +300,11 @@ export default function ProductForm({
         </section>
 
         {/* Product Images */}
-        <ProductImages
-          initialImages={product?.imageUrls ?? []}
-        />
+        <ProductImages initialImages={product?.imageUrls ?? []} />
 
         {/* Display Settings */}
         <section className="rounded-2xl border border-black/5 bg-white p-4 sm:p-7">
-          <h2 className="mb-5 text-lg font-extrabold">
-            إعدادات العرض
-          </h2>
+          <h2 className="mb-5 text-lg font-extrabold">إعدادات العرض</h2>
 
           <div className="space-y-5">
             {[
@@ -356,10 +324,7 @@ export default function ProductForm({
                 checked: product?.isBestSeller ?? false,
               },
             ].map((item) => (
-              <label
-                key={item.name}
-                className="flex min-h-11 cursor-pointer items-center gap-3 text-sm font-bold"
-              >
+              <label key={item.name} className="flex min-h-11 cursor-pointer items-center gap-3 text-sm font-bold">
                 <input
                   type="checkbox"
                   name={item.name}
@@ -375,10 +340,7 @@ export default function ProductForm({
 
         {/* Errors */}
         {state.error && (
-          <p
-            role="alert"
-            className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm font-bold text-red-700"
-          >
+          <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm font-bold text-red-700">
             {state.error}
           </p>
         )}
@@ -390,16 +352,9 @@ export default function ProductForm({
             disabled={pending || categories.length === 0}
             className="flex min-h-13 w-full cursor-pointer items-center justify-center gap-3 rounded-xl bg-[#171411] px-6 font-bold text-white transition hover:bg-[#352b23] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
           >
-            <Save
-              size={19}
-              className="text-[#d5a86e]"
-            />
+            <Save size={19} className="text-[#d5a86e]" />
 
-            {pending
-              ? "جاري الحفظ..."
-              : product
-                ? "حفظ التعديلات"
-                : "إضافة المنتج"}
+            {pending ? "جاري الحفظ..." : product ? "حفظ التعديلات" : "إضافة المنتج"}
           </button>
         </div>
       </form>

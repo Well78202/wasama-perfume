@@ -67,6 +67,8 @@ export default async function ProductDetailsPage({ locale, slug }: ProductDetail
 
   const oldPrice = product.oldPrice !== null ? Number(product.oldPrice) : undefined;
 
+  const volume = product.volume;
+
   const hasDiscount = oldPrice !== undefined && oldPrice > price;
 
   const discount = hasDiscount ? Math.round(((oldPrice - price) / oldPrice) * 100) : null;
@@ -180,8 +182,9 @@ export default async function ProductDetailsPage({ locale, slug }: ProductDetail
 
                 {/* Price */}
                 <div className="mt-8">
-                  <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2">
-                    <div className="flex items-baseline gap-2">
+                  <div className="flex flex-wrap items-center gap-4">
+                    {/* Price */}
+                    <div className="flex flex-wrap items-baseline gap-x-2">
                       <span className="text-[34px] font-extrabold tracking-tight text-[#29221c] sm:text-[40px]">
                         {formatPrice(price)}
                       </span>
@@ -189,6 +192,7 @@ export default async function ProductDetailsPage({ locale, slug }: ProductDetail
                       <span className="text-sm font-bold text-[#9b7045]">{currency}</span>
                     </div>
 
+                    {/* Old Price */}
                     {hasDiscount && (
                       <span className="text-lg text-[#a9a098] line-through">
                         {formatPrice(oldPrice)} {currency}
@@ -196,6 +200,22 @@ export default async function ProductDetailsPage({ locale, slug }: ProductDetail
                     )}
                   </div>
 
+                  {/* Volume */}
+                  {volume !== null && (
+                    <div className="mt-4 inline-flex items-center gap-2 rounded-lg border border-[#e8d9c7] bg-[#f7efe6] px-4 py-2.5">
+                      <PackageCheck size={17} className="text-[#9b7045]" />
+
+                      <span className="text-sm font-bold text-[#6d5843]">
+                        {isArabic ? "حجم العبوة:" : "Bottle Size:"}
+                      </span>
+
+                      <span className="text-sm font-extrabold text-[#29221c]" dir="ltr">
+                        {volume} ml
+                      </span>
+                    </div>
+                  )}
+
+                  {/* Discount */}
                   {discount !== null && discount > 0 && (
                     <div className="mt-3">
                       <span className="inline-flex rounded-md bg-[#f2e6d7] px-3 py-1.5 text-xs font-bold text-[#936637]">

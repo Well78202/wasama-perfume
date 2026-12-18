@@ -1,0 +1,86 @@
+"use client";
+
+import Link from "next/link";
+
+import { CheckCircle2, ClipboardCheck, ExternalLink, Truck } from "lucide-react";
+
+import { formatEGP } from "@/lib/checkout-config";
+
+import type { Locale } from "@/lib/translations";
+
+import type { CreatedOrder } from "@/lib/checkout/checkout.types";
+
+type OrderSuccessProps = {
+  locale: Locale;
+  order: CreatedOrder;
+};
+
+export default function OrderSuccess({ locale, order }: OrderSuccessProps) {
+  const ar = locale === "ar";
+  const prefix = ar ? "" : "/en";
+
+  return (
+    <main className="min-h-[70vh] bg-[#fffaf3] px-4 py-14 sm:py-20">
+      <div className="mx-auto max-w-xl rounded-3xl border border-[#e7d9c8] bg-white p-6 text-center shadow-sm sm:p-10">
+        <CheckCircle2 size={58} className="mx-auto mb-5 text-[#a66d36]" aria-hidden="true" />
+
+        <h1 className="text-2xl font-extrabold text-[#171411]">
+          {ar ? "تم تسجيل طلبك بنجاح!" : "Your order has been placed successfully!"}
+        </h1>
+
+        <p className="mt-3 text-sm leading-7 text-neutral-600">
+          {ar
+            ? "شكرًا لثقتك في وسامة برفيوم. تم استلام طلبك، وسنتواصل معك لتأكيد بيانات التوصيل قبل تجهيزه وشحنه."
+            : "Thank you for shopping with Wasama Perfume. Your order has been received. We will contact you to confirm your delivery details before processing and shipping."}
+        </p>
+
+        <div className="my-7 rounded-2xl bg-[#fffaf3] p-5">
+          <ClipboardCheck size={25} className="mx-auto mb-3 text-[#a66d36]" aria-hidden="true" />
+
+          <p className="text-xs text-neutral-500">{ar ? "رقم الطلب" : "Order number"}</p>
+
+          <p className="mt-1 break-all text-xl font-extrabold tracking-wide text-[#171411]">{order.orderNumber}</p>
+
+          <div className="my-5 border-t border-[#e7d9c8]" />
+
+          <p className="text-xs text-neutral-500">{ar ? "الإجمالي شامل الشحن" : "Total including shipping"}</p>
+
+          <p className="mt-1 text-2xl font-extrabold text-[#a66d36]">{formatEGP(order.total, locale)}</p>
+
+          <div className="mt-5 flex items-center justify-center gap-2 rounded-xl border border-[#e7d9c8] bg-white p-3">
+            <Truck size={20} className="shrink-0 text-[#a66d36]" aria-hidden="true" />
+
+            <div className="text-start">
+              <p className="text-sm font-bold text-[#171411]">{ar ? "الدفع عند الاستلام" : "Cash on delivery"}</p>
+
+              <p className="mt-1 text-xs text-neutral-500">
+                {ar ? "ادفع المبلغ عند استلام طلبك" : "Pay when you receive your order"}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <a
+          href={order.whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex min-h-13 items-center justify-center gap-2 rounded-xl bg-[#171411] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#a66d36]"
+        >
+          <ExternalLink size={18} />
+
+          {ar ? "تأكيد الطلب عبر واتساب" : "Confirm order via WhatsApp"}
+        </a>
+
+        <p className="mt-4 text-xs leading-6 text-neutral-500">
+          {ar
+            ? "سيتم التواصل معك لتأكيد الطلب والعنوان قبل الشحن. لا تحتاج إلى تحويل أي مبلغ مقدمًا."
+            : "We will contact you to confirm your order and address before shipping. No advance payment is required."}
+        </p>
+
+        <Link href={prefix || "/"} className="mt-7 inline-block text-sm font-semibold text-[#a66d36] underline">
+          {ar ? "العودة للرئيسية" : "Back to home"}
+        </Link>
+      </div>
+    </main>
+  );
+}

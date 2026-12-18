@@ -19,6 +19,7 @@ type ProductCardData = {
   image: string;
   price: number;
   oldPrice?: number;
+  volume?: number | null;
   badge?: string;
 };
 

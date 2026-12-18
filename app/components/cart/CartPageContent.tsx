@@ -9,6 +9,8 @@ import {
   Plus,
   Trash2,
   ShoppingBag,
+  Truck,
+  Banknote,
 } from "lucide-react";
 
 import {
@@ -53,19 +55,16 @@ export default function CartPageContent({
     }
 
     try {
-      const response = await fetch(
-        "/api/cart/products",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          cache: "no-store",
-          body: JSON.stringify({
-            slugs: cart.map((item) => item.slug),
-          }),
-        }
-      );
+      const response = await fetch("/api/cart/products", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        cache: "no-store",
+        body: JSON.stringify({
+          slugs: cart.map((item) => item.slug),
+        }),
+      });
 
       if (!response.ok) {
         throw new Error("Failed");
@@ -91,26 +90,12 @@ export default function CartPageContent({
   useEffect(() => {
     void refresh();
 
-    window.addEventListener(
-      "cart-updated",
-      refresh
-    );
-
-    window.addEventListener(
-      "storage",
-      refresh
-    );
+    window.addEventListener("cart-updated", refresh);
+    window.addEventListener("storage", refresh);
 
     return () => {
-      window.removeEventListener(
-        "cart-updated",
-        refresh
-      );
-
-      window.removeEventListener(
-        "storage",
-        refresh
-      );
+      window.removeEventListener("cart-updated", refresh);
+      window.removeEventListener("storage", refresh);
     };
   }, [refresh]);
 
@@ -123,8 +108,7 @@ export default function CartPageContent({
 
   const subtotal = rows.reduce(
     (sum, row) =>
-      sum +
-      (row.product?.price ?? 0) * row.quantity,
+      sum + (row.product?.price ?? 0) * row.quantity,
     0
   );
 
@@ -140,16 +124,12 @@ export default function CartPageContent({
     );
 
   const formatPrice = (value: number) =>
-    value.toLocaleString(
-      ar ? "ar-EG" : "en-EG"
-    );
+    value.toLocaleString(ar ? "ar-EG" : "en-EG");
 
   if (loading) {
     return (
       <main className="min-h-[60vh] bg-[#fffaf3] px-5 py-20 text-center">
-        {ar
-          ? "جاري تحميل السلة..."
-          : "Loading cart..."}
+        {ar ? "جاري تحميل السلة..." : "Loading cart..."}
       </main>
     );
   }
@@ -158,23 +138,18 @@ export default function CartPageContent({
     <main className="min-h-[65vh] bg-[#fffaf3] py-12 sm:py-20">
       <div className="mx-auto max-w-6xl px-5">
         <h1 className="mb-10 text-3xl font-extrabold text-[#171717] sm:text-4xl">
-          {ar
-            ? "سلة التسوق"
-            : "Shopping Cart"}
+          {ar ? "سلة التسوق" : "Shopping Cart"}
         </h1>
 
         {error && (
           <div className="mb-6 rounded-xl bg-red-50 p-4 text-red-700">
             {error}
-
             <button
               type="button"
               onClick={() => void refresh()}
               className="ms-3 underline"
             >
-              {ar
-                ? "إعادة المحاولة"
-                : "Retry"}
+              {ar ? "إعادة المحاولة" : "Retry"}
             </button>
           </div>
         )}
@@ -187,194 +162,172 @@ export default function CartPageContent({
             />
 
             <h2 className="mb-6 text-xl font-bold">
-              {ar
-                ? "السلة فارغة حاليًا"
-                : "Your cart is empty"}
+              {ar ? "السلة فارغة حاليًا" : "Your cart is empty"}
             </h2>
 
             <Link
               href={`${prefix}/products`}
               className="inline-flex rounded-xl bg-[#171717] px-7 py-3 text-sm font-bold text-white"
             >
-              {ar
-                ? "تصفح العطور"
-                : "Shop Perfumes"}
+              {ar ? "تصفح العطور" : "Shop Perfumes"}
             </Link>
           </div>
         ) : (
           <div className="grid items-start gap-8 lg:grid-cols-[1fr_320px]">
-            {/* Cart Items */}
             <div className="space-y-4">
-              {rows.map(
-                ({ slug, quantity, product }) => {
-                  const name = product
-                    ? ar
-                      ? product.nameAr
-                      : product.nameEn
-                    : slug;
+              {rows.map(({ slug, quantity, product }) => {
+                const name = product
+                  ? ar
+                    ? product.nameAr
+                    : product.nameEn
+                  : slug;
 
-                  return (
-                    <div
-                      key={slug}
-                      className="flex gap-4 rounded-2xl border border-[#eadfce] bg-white p-4 sm:p-5"
-                    >
-                      <div className="relative h-28 w-24 shrink-0 overflow-hidden rounded-xl bg-[#f3eadf] sm:h-36 sm:w-28">
-                        {product && (
-                          <Image
-                            src={product.image}
-                            alt={name}
-                            fill
-                            sizes="112px"
-                            className="object-contain"
-                          />
-                        )}
-                      </div>
+                return (
+                  <div
+                    key={slug}
+                    className="flex gap-4 rounded-2xl border border-[#eadfce] bg-white p-4 sm:p-5"
+                  >
+                    <div className="relative h-28 w-24 shrink-0 overflow-hidden rounded-xl bg-[#f3eadf] sm:h-36 sm:w-28">
+                      {product && (
+                        <Image
+                          src={product.image}
+                          alt={name}
+                          fill
+                          sizes="112px"
+                          className="object-contain"
+                        />
+                      )}
+                    </div>
 
-                      <div className="flex min-w-0 flex-1 flex-col gap-2">
-                        <Link
-                          href={`${prefix}/products/${slug}`}
-                          className="font-bold text-[#171717] hover:text-[#a66d36]"
-                        >
-                          {name}
-                        </Link>
+                    <div className="flex min-w-0 flex-1 flex-col gap-2">
+                      <Link
+                        href={`${prefix}/products/${slug}`}
+                        className="font-bold text-[#171717] hover:text-[#a66d36]"
+                      >
+                        {name}
+                      </Link>
 
-                        {product ? (
-                          <p className="font-bold text-[#a66d36]">
-                            {formatPrice(
-                              product.price
-                            )}{" "}
-                            {ar ? "ج.م" : "EGP"}
-                          </p>
-                        ) : (
-                          <p className="text-sm text-red-600">
-                            {ar
-                              ? "المنتج غير متاح"
-                              : "Product unavailable"}
-                          </p>
-                        )}
+                      {product ? (
+                        <p className="font-bold text-[#a66d36]">
+                          {formatPrice(product.price)}{" "}
+                          {ar ? "ج.م" : "EGP"}
+                        </p>
+                      ) : (
+                        <p className="text-sm text-red-600">
+                          {ar ? "المنتج غير متاح" : "Product unavailable"}
+                        </p>
+                      )}
 
-                        <div className="mt-auto flex flex-wrap items-center justify-between gap-3">
-                          <div className="flex items-center overflow-hidden rounded-lg border border-[#eadfce]">
-                            <button
-                              type="button"
-                              aria-label={
-                                ar
-                                  ? "تقليل الكمية"
-                                  : "Decrease quantity"
-                              }
-                              disabled={
-                                quantity <= 1
-                              }
-                              onClick={() =>
-                                updateCartQuantity(
-                                  slug,
-                                  quantity - 1
-                                )
-                              }
-                              className="p-2 hover:bg-[#f3eadf] disabled:opacity-40"
-                            >
-                              <Minus size={16} />
-                            </button>
+                      <div className="mt-auto flex flex-wrap items-center justify-between gap-3">
+                        <div className="flex items-center overflow-hidden rounded-lg border border-[#eadfce]">
+                          <button
+                            type="button"
+                            aria-label={ar ? "تقليل الكمية" : "Decrease quantity"}
+                            disabled={quantity <= 1}
+                            onClick={() =>
+                              updateCartQuantity(slug, quantity - 1)
+                            }
+                            className="p-2 hover:bg-[#f3eadf] disabled:opacity-40"
+                          >
+                            <Minus size={16} />
+                          </button>
 
-                            <span className="min-w-9 text-center text-sm font-bold">
-                              {quantity}
-                            </span>
-
-                            <button
-                              type="button"
-                              aria-label={
-                                ar
-                                  ? "زيادة الكمية"
-                                  : "Increase quantity"
-                              }
-                              disabled={
-                                quantity >= 99
-                              }
-                              onClick={() =>
-                                updateCartQuantity(
-                                  slug,
-                                  quantity + 1
-                                )
-                              }
-                              className="p-2 hover:bg-[#f3eadf] disabled:opacity-40"
-                            >
-                              <Plus size={16} />
-                            </button>
-                          </div>
+                          <span className="min-w-9 text-center text-sm font-bold">
+                            {quantity}
+                          </span>
 
                           <button
                             type="button"
+                            aria-label={ar ? "زيادة الكمية" : "Increase quantity"}
+                            disabled={quantity >= 99}
                             onClick={() =>
-                              removeFromCart(slug)
+                              updateCartQuantity(slug, quantity + 1)
                             }
-                            aria-label={
-                              ar
-                                ? "حذف المنتج"
-                                : "Remove product"
-                            }
-                            className="rounded-lg p-2 text-red-600 hover:bg-red-50"
+                            className="p-2 hover:bg-[#f3eadf] disabled:opacity-40"
                           >
-                            <Trash2 size={18} />
+                            <Plus size={16} />
                           </button>
                         </div>
+
+                        <button
+                          type="button"
+                          onClick={() => removeFromCart(slug)}
+                          aria-label={ar ? "حذف المنتج" : "Remove product"}
+                          className="rounded-lg p-2 text-red-600 hover:bg-red-50"
+                        >
+                          <Trash2 size={18} />
+                        </button>
                       </div>
                     </div>
-                  );
-                }
-              )}
+                  </div>
+                );
+              })}
             </div>
 
-            {/* Order Summary */}
             <aside className="rounded-2xl border border-[#eadfce] bg-white p-6">
               <h2 className="mb-6 text-xl font-extrabold">
-                {ar
-                  ? "ملخص الطلب"
-                  : "Order Summary"}
+                {ar ? "ملخص الطلب" : "Order Summary"}
               </h2>
 
               <div className="flex justify-between gap-3 text-sm">
                 <span>
-                  {ar
-                    ? "إجمالي المنتجات"
-                    : "Subtotal"}
+                  {ar ? "إجمالي المنتجات" : "Subtotal"}
                 </span>
 
                 <strong>
-                  {formatPrice(subtotal)}{" "}
-                  {ar ? "ج.م" : "EGP"}
+                  {formatPrice(subtotal)} {ar ? "ج.م" : "EGP"}
                 </strong>
               </div>
 
-              <div className="mt-4 flex justify-between gap-3 text-sm">
-                <span>
-                  {ar
-                    ? "مصاريف الشحن"
-                    : "Shipping"}
+              <div className="mt-4 flex items-start justify-between gap-3 text-sm">
+                <span className="flex items-center gap-2">
+                  <Truck size={17} className="text-[#a66d36]" />
+                  {ar ? "مصاريف الشحن" : "Shipping"}
                 </span>
 
-                <span className="text-[#a66d36]">
-                  {ar
-                    ? "تُحدد حسب المحافظة"
-                    : "Calculated at checkout"}
+                <span className="text-end text-[#a66d36]">
+                  {ar ? "تُحدد حسب المحافظة" : "Based on governorate"}
                 </span>
               </div>
 
               <div className="my-6 border-t border-[#eadfce]" />
 
-              <p className="mb-5 text-xs leading-6 text-neutral-500">
-                {ar
-                  ? "يتم دفع قيمة الطلب كاملة مع مصاريف الشحن مقدمًا عبر فودافون كاش أو إنستا باي."
-                  : "Full payment including shipping is required via Vodafone Cash or InstaPay."}
-              </p>
+              <div className="flex justify-between gap-3 font-extrabold">
+                <span>
+                  {ar ? "الإجمالي النهائي" : "Final Total"}
+                </span>
+
+                <strong className="text-[#a66d36]">
+                  {formatPrice(subtotal)} {ar ? "ج.م" : "EGP"}
+                  <span className="block text-[10px] font-normal text-neutral-500">
+                    {ar ? "قبل إضافة الشحن" : "Shipping not included"}
+                  </span>
+                </strong>
+              </div>
+
+              <div className="my-5 rounded-xl bg-[#f8f3eb] p-4">
+                <div className="mb-2 flex items-center gap-2 font-bold text-[#171717]">
+                  <Banknote size={19} className="text-[#a66d36]" />
+                  {ar ? "طريقة الدفع" : "Payment Method"}
+                </div>
+
+                <p className="text-sm font-semibold text-[#a66d36]">
+                  {ar ? "الدفع عند الاستلام فقط" : "Cash on Delivery Only"}
+                </p>
+
+                <p className="mt-2 text-xs leading-6 text-neutral-600">
+                  {ar
+                    ? "ادفع قيمة طلبك ومصاريف الشحن عند استلام العطور. سيتم تأكيد الطلب معك قبل الشحن."
+                    : "Pay for your order and shipping when you receive your perfumes. We will confirm your order before shipping."}
+                </p>
+              </div>
 
               {canCheckout ? (
                 <Link
                   href={`${prefix}/checkout`}
-                  className="flex min-h-12 items-center justify-center rounded-xl bg-[#171717] px-5 text-sm font-bold text-white hover:bg-[#a66d36]"
+                  className="flex min-h-12 items-center justify-center rounded-xl bg-[#171717] px-5 text-sm font-bold text-white transition hover:bg-[#a66d36]"
                 >
-                  {ar
-                    ? "إتمام الطلب"
-                    : "Checkout"}
+                  {ar ? "إتمام الطلب" : "Checkout"}
                 </Link>
               ) : (
                 <button
@@ -382,9 +335,7 @@ export default function CartPageContent({
                   disabled
                   className="flex min-h-12 w-full items-center justify-center rounded-xl bg-neutral-300 px-5 text-sm font-bold text-white"
                 >
-                  {ar
-                    ? "إتمام الطلب"
-                    : "Checkout"}
+                  {ar ? "إتمام الطلب" : "Checkout"}
                 </button>
               )}
             </aside>

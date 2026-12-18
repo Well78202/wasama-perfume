@@ -159,6 +159,8 @@ export default async function ProductsPageContent({
 
                     oldPrice: product.oldPrice !== null ? Number(product.oldPrice) : undefined,
 
+                    volume: product.volume,
+
                     badge: product.isBestSeller ? (isArabic ? "الأكثر مبيعًا" : "BEST SELLER") : undefined,
                   }}
                 />

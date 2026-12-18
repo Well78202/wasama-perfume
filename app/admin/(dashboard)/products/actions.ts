@@ -1,4 +1,3 @@
-
 "use server";
 
 import { revalidatePath } from "next/cache";
@@ -23,17 +22,12 @@ function isValidImageUrl(value: string) {
   try {
     const url = new URL(value);
 
-    const cloudName =
-      process.env.CLOUDINARY_CLOUD_NAME ||
-      process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME ||
-      "cin4fdsx";
+    const cloudName = process.env.CLOUDINARY_CLOUD_NAME || process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME || "cin4fdsx";
 
     return (
       url.protocol === "https:" &&
       url.hostname === "res.cloudinary.com" &&
-      url.pathname.startsWith(
-        `/${cloudName}/image/upload/`
-      )
+      url.pathname.startsWith(`/${cloudName}/image/upload/`)
     );
   } catch {
     return false;
@@ -63,13 +57,20 @@ const productSchema = z.object({
   price: z.string().regex(moneyRegex),
   oldPrice: z.string(),
 
+  volume: z
+    .string()
+    .refine(
+      (value) => value === "" || (/^\d+$/.test(value) && Number(value) >= 1 && Number(value) <= 10000),
+      "حجم العطر يجب أن يكون رقمًا صحيحًا بين 1 و10000 مل",
+    ),
+
   categoryId: z.string().min(1),
 
   imageUrls: z
     .array(
       z.string().refine(isValidImageUrl, {
         message: "رابط صورة غير صالح",
-      })
+      }),
     )
     .max(10),
 
@@ -89,17 +90,14 @@ function optionalText(value: string) {
 // ============================================
 
 function readProduct(formData: FormData) {
-  const rawImages = String(
-    formData.get("imageUrls") ?? ""
-  )
+  const rawImages = String(formData.get("imageUrls") ?? "")
     .split("\n")
     .map((url) => url.trim())
     .filter(Boolean);
 
   const imageUrls = [...new Set(rawImages)];
 
-  const field = (name: string) =>
-    String(formData.get(name) ?? "");
+  const field = (name: string) => String(formData.get(name) ?? "");
 
   return productSchema.safeParse({
     nameAr: field("nameAr"),
@@ -120,14 +118,15 @@ function readProduct(formData: FormData) {
     price: field("price"),
     oldPrice: field("oldPrice"),
 
+    volume: field("volume"),
+
     categoryId: field("categoryId"),
 
     imageUrls,
 
     isActive: formData.get("isActive") === "on",
     isFeatured: formData.get("isFeatured") === "on",
-    isBestSeller:
-      formData.get("isBestSeller") === "on",
+    isBestSeller: formData.get("isBestSeller") === "on",
   });
 }
 
@@ -135,10 +134,7 @@ function readProduct(formData: FormData) {
 // PRICE VALIDATION
 // ============================================
 
-function validatePrices(
-  price: string,
-  oldPrice: string
-) {
+function validatePrices(price: string, oldPrice: string) {
   const p = Number(price);
   const old = oldPrice ? Number(oldPrice) : null;
 
@@ -146,10 +142,7 @@ function validatePrices(
     Number.isFinite(p) &&
     p > 0 &&
     p <= 99999999.99 &&
-    (old === null ||
-      (moneyRegex.test(oldPrice) &&
-        old > p &&
-        old <= 99999999.99))
+    (old === null || (moneyRegex.test(oldPrice) && old > p && old <= 99999999.99))
   );
 }
 
@@ -189,15 +182,12 @@ function productFields(data: ProductData) {
     metaTitleAr: optionalText(data.metaTitleAr),
     metaTitleEn: optionalText(data.metaTitleEn),
 
-    metaDescriptionAr: optionalText(
-      data.metaDescriptionAr
-    ),
-    metaDescriptionEn: optionalText(
-      data.metaDescriptionEn
-    ),
+    metaDescriptionAr: optionalText(data.metaDescriptionAr),
+    metaDescriptionEn: optionalText(data.metaDescriptionEn),
 
     price: data.price,
     oldPrice: optionalText(data.oldPrice),
+    volume: data.volume ? Number(data.volume) : null,
 
     categoryId: data.categoryId,
 
@@ -213,24 +203,14 @@ function productFields(data: ProductData) {
 // ERROR HANDLING
 // ============================================
 
-function friendlyError(
-  error: unknown
-): ProductFormState {
-  if (
-    typeof error === "object" &&
-    error !== null &&
-    "code" in error &&
-    error.code === "P2002"
-  ) {
+function friendlyError(error: unknown): ProductFormState {
+  if (typeof error === "object" && error !== null && "code" in error && error.code === "P2002") {
     return {
       error: "رابط المنتج أو كود SKU مستخدم بالفعل.",
     };
   }
 
-  if (
-    error instanceof Error &&
-    error.message === "PRODUCT_NOT_FOUND"
-  ) {
+  if (error instanceof Error && error.message === "PRODUCT_NOT_FOUND") {
     return {
       error: "المنتج غير موجود.",
     };
@@ -248,11 +228,8 @@ function friendlyError(
 // ============================================
 
 async function validateProduct(
-  formData: FormData
-): Promise<
-  | { success: true; data: ProductData }
-  | { success: false; error: string }
-> {
+  formData: FormData,
+): Promise<{ success: true; data: ProductData } | { success: false; error: string }> {
   const result = readProduct(formData);
 
   if (!result.success) {
@@ -267,8 +244,7 @@ async function validateProduct(
   if (!validatePrices(data.price, data.oldPrice)) {
     return {
       success: false,
-      error:
-        "السعر يجب أن يكون أكبر من صفر، والسعر القديم أكبر من السعر الحالي.",
+      error: "السعر يجب أن يكون أكبر من صفر، والسعر القديم أكبر من السعر الحالي.",
     };
   }
 
@@ -289,10 +265,7 @@ async function validateProduct(
 // CREATE PRODUCT
 // ============================================
 
-export async function createProduct(
-  _state: ProductFormState,
-  formData: FormData
-): Promise<ProductFormState> {
+export async function createProduct(_state: ProductFormState, formData: FormData): Promise<ProductFormState> {
   await requireAdmin();
 
   const result = await validateProduct(formData);
@@ -335,7 +308,7 @@ export async function createProduct(
 export async function updateProduct(
   id: string,
   _state: ProductFormState,
-  formData: FormData
+  formData: FormData,
 ): Promise<ProductFormState> {
   await requireAdmin();
 
@@ -375,9 +348,7 @@ export async function updateProduct(
       const wantedUrls = new Set(data.imageUrls);
 
       // Remove only images deleted from the form.
-      const removedIds = existing.images
-        .filter((image) => !wantedUrls.has(image.url))
-        .map((image) => image.id);
+      const removedIds = existing.images.filter((image) => !wantedUrls.has(image.url)).map((image) => image.id);
 
       if (removedIds.length > 0) {
         await tx.productImage.deleteMany({
@@ -388,12 +359,7 @@ export async function updateProduct(
         });
       }
 
-      const existingByUrl = new Map(
-        existing.images.map((image) => [
-          image.url,
-          image,
-        ])
-      );
+      const existingByUrl = new Map(existing.images.map((image) => [image.url, image]));
 
       // Preserve existing image IDs and alt text.
       for (const [index, url] of data.imageUrls.entries()) {
@@ -433,9 +399,7 @@ export async function updateProduct(
 // DELETE PRODUCT
 // ============================================
 
-export async function deleteProduct(
-  productId: string
-): Promise<{
+export async function deleteProduct(productId: string): Promise<{
   success: boolean;
   error?: string;
 }> {
@@ -449,44 +413,40 @@ export async function deleteProduct(
   }
 
   try {
-    const result = await prisma.$transaction(
-      async (tx) => {
-        const product = await tx.product.findUnique({
-          where: { id: productId },
-          select: { id: true },
-        });
+    const result = await prisma.$transaction(async (tx) => {
+      const product = await tx.product.findUnique({
+        where: { id: productId },
+        select: { id: true },
+      });
 
-        if (!product) {
-          return {
-            success: false,
-            error: "المنتج غير موجود.",
-          };
-        }
-
-        const orderItemsCount =
-          await tx.orderItem.count({
-            where: { productId },
-          });
-
-        if (orderItemsCount > 0) {
-          return {
-            success: false,
-            error:
-              "لا يمكن حذف المنتج لأنه مرتبط بطلبات سابقة.",
-          };
-        }
-
-        await tx.productImage.deleteMany({
-          where: { productId },
-        });
-
-        await tx.product.delete({
-          where: { id: productId },
-        });
-
-        return { success: true };
+      if (!product) {
+        return {
+          success: false,
+          error: "المنتج غير موجود.",
+        };
       }
-    );
+
+      const orderItemsCount = await tx.orderItem.count({
+        where: { productId },
+      });
+
+      if (orderItemsCount > 0) {
+        return {
+          success: false,
+          error: "لا يمكن حذف المنتج لأنه مرتبط بطلبات سابقة.",
+        };
+      }
+
+      await tx.productImage.deleteMany({
+        where: { productId },
+      });
+
+      await tx.product.delete({
+        where: { id: productId },
+      });
+
+      return { success: true };
+    });
 
     if (result.success) {
       revalidatePath("/", "layout");

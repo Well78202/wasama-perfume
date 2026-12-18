@@ -7,42 +7,56 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+// =========================
+// Categories
+// =========================
+
 model Category {
-  id            String    @id @default(cuid())
+  id            String   @id @default(cuid())
   nameAr        String
   nameEn        String
-  slug          String    @unique
+  slug          String   @unique
   descriptionAr String?
   descriptionEn String?
   image         String?
-  isActive      Boolean   @default(true)
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
-  products      Product[]
+  isActive      Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  products Product[]
 
   @@index([isActive])
 }
 
+// =========================
+// Products
+// =========================
+
 model Product {
-  id                String   @id @default(cuid())
-  nameAr            String
-  nameEn            String
-  slug              String   @unique
-  sku               String?  @unique
-  descriptionAr     String?
-  descriptionEn     String?
-  price             Decimal  @db.Decimal(10, 2)
-  oldPrice          Decimal? @db.Decimal(10, 2)
-  isActive          Boolean  @default(true)
-  isFeatured        Boolean  @default(false)
-  isBestSeller      Boolean  @default(false)
-  categoryId        String
+  id            String   @id @default(cuid())
+  nameAr        String
+  nameEn        String
+  slug          String   @unique
+  sku           String?  @unique
+  descriptionAr String?
+  descriptionEn String?
+  price         Decimal  @db.Decimal(10, 2)
+  oldPrice      Decimal? @db.Decimal(10, 2)
+  volume        Int?
+
+  isActive     Boolean @default(true)
+  isFeatured   Boolean @default(false)
+  isBestSeller Boolean @default(false)
+
+  categoryId String
+
   metaTitleAr       String?
   metaTitleEn       String?
   metaDescriptionAr String?
   metaDescriptionEn String?
-  createdAt         DateTime @default(now())
-  updatedAt         DateTime @updatedAt
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   category Category       @relation(fields: [categoryId], references: [id])
   images   ProductImage[]
@@ -54,6 +68,10 @@ model Product {
   @@index([createdAt])
 }
 
+// =========================
+// Product Images
+// =========================
+
 model ProductImage {
   id        String   @id @default(cuid())
   url       String
@@ -62,10 +80,15 @@ model ProductImage {
   sortOrder Int      @default(0)
   productId String
   createdAt DateTime @default(now())
-  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
 
   @@index([productId])
 }
+
+// =========================
+// Shipping Rates
+// =========================
 
 model ShippingRate {
   id        String   @id @default(cuid())
@@ -76,13 +99,19 @@ model ShippingRate {
   isActive  Boolean  @default(true)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  @@index([isActive])
 }
+
+// =========================
+// Orders
+// =========================
 
 model Order {
   id          String @id @default(cuid())
   orderNumber String @unique
 
-  // Prevent duplicate checkout requests
+  // Checkout idempotency
   checkoutKey         String? @unique
   checkoutPayloadHash String?
 
@@ -90,25 +119,43 @@ model Order {
   customerName   String
   phone          String
   alternatePhone String?
-  governorate    String
-  city           String
-  address        String  @db.Text
-  notes          String? @db.Text
+
+  governorate String
+  city        String
+
+  // Bosta location identifiers
+  bostaCityId     String?
+  bostaDistrictId String?
+  bostaZoneId     String?
+
+  address String  @db.Text
+  notes   String? @db.Text
 
   // Pricing
   subtotal    Decimal @db.Decimal(10, 2)
   shippingFee Decimal @db.Decimal(10, 2)
   total       Decimal @db.Decimal(10, 2)
 
-  // Payment and order status
-  paymentMethod PaymentMethod
+  // Cash on Delivery
+  paymentMethod PaymentMethod @default(CASH_ON_DELIVERY)
   paymentStatus PaymentStatus @default(PENDING)
-  status        OrderStatus   @default(PENDING_PAYMENT)
 
-  // Relations
+  // Order lifecycle
+  status OrderStatus @default(PENDING_CONFIRMATION)
+
+  // Bosta shipment information
+  bostaShipmentId     String?   @unique
+  bostaTrackingNumber String?
+  bostaTrackingUrl    String?
+  bostaShipmentStatus String?
+  bostaCreatedAt      DateTime?
+  bostaLastSyncedAt   DateTime?
+  bostaError          String?   @db.Text
+
+  // Order relations
   items OrderItem[]
 
-  // Refunds
+  // Refund tracking
   refundStatus RefundStatus @default(NONE)
   refundedAt   DateTime?
   refundNote   String?      @db.Text
@@ -119,12 +166,21 @@ model Order {
   @@index([createdAt])
   @@index([status])
   @@index([paymentStatus])
+  @@index([phone])
+  @@index([bostaTrackingNumber])
+  @@index([bostaShipmentStatus])
+  @@index([refundStatus])
 }
+
+// =========================
+// Order Items
+// =========================
 
 model OrderItem {
   id      String @id @default(cuid())
   orderId String
-  order   Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
 
   productId   String
   productSlug String
@@ -134,34 +190,22 @@ model OrderItem {
   total       Decimal @db.Decimal(10, 2)
 
   @@index([orderId])
+  @@index([productId])
 }
 
-enum PaymentMethod {
-  VODAFONE_CASH
-  INSTAPAY
-}
-
-enum PaymentStatus {
-  PENDING
-  UNDER_REVIEW
-  PAID
-  REJECTED
-}
-
-enum OrderStatus {
-  PENDING_PAYMENT
-  CONFIRMED
-  PROCESSING
-  SHIPPED
-  DELIVERED
-  CANCELLED
-}
+// =========================
+// Checkout Rate Limiting
+// =========================
 
 model CheckoutRateLimit {
   key       String   @id
   count     Int      @default(0)
   createdAt DateTime @default(now())
 }
+
+// =========================
+// Admin
+// =========================
 
 model Admin {
   id           String   @id @default(cuid())
@@ -171,17 +215,47 @@ model Admin {
   updatedAt    DateTime @updatedAt
 }
 
+// =========================
+// Store Settings
+// =========================
+
 model StoreSettings {
-  id                  String   @id @default("main")
-  storeNameAr         String   @default("وسامة برفيوم")
-  storeNameEn         String   @default("Wasama Perfume")
-  whatsapp            String   @default("")
-  vodafoneCashNumber  String   @default("")
-  instapayAddress     String   @default("")
-  vodafoneCashEnabled Boolean  @default(false)
-  instapayEnabled     Boolean  @default(false)
-  paymentInstructions String   @default("") @db.Text
-  updatedAt           DateTime @updatedAt
+  id          String   @id @default("main")
+  storeNameAr String   @default("وسامة برفيوم")
+  storeNameEn String   @default("Wasama Perfume")
+  whatsapp    String   @default("")
+  updatedAt   DateTime @updatedAt
+}
+
+// =========================
+// Enums
+// =========================
+
+enum PaymentMethod {
+  CASH_ON_DELIVERY
+  // Retained for historical orders created before cash on delivery was enabled.
+  VODAFONE_CASH
+  INSTAPAY
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  // Retained for historical orders.
+  UNDER_REVIEW
+  REJECTED
+}
+
+enum OrderStatus {
+  PENDING_CONFIRMATION
+  // Retained for historical orders and defaults.
+  PENDING_PAYMENT
+  CONFIRMED
+  PROCESSING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+  RETURNED
 }
 
 enum RefundStatus {

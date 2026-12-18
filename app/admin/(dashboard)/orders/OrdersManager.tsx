@@ -17,7 +17,7 @@ import {
   Package,
   Printer,
 } from "lucide-react";
-import { updatePaymentStatus, updateOrderStatus, requestOrderRefund, completeOrderRefund } from "./actions";
+import { updatePaymentStatus, updateOrderStatus, requestOrderRefund, completeOrderRefund, sendOrderToBosta } from "./actions";
 type OrderItem = {
   id: string;
   productId: string;
@@ -40,6 +40,13 @@ type Order = {
   paymentMethod: string;
   paymentStatus: string;
   status: string;
+  bostaCityId: string | null;
+  bostaDistrictId: string | null;
+  bostaZoneId: string | null;
+  bostaShipmentId: string | null;
+  bostaTrackingNumber: string | null;
+  bostaShipmentStatus: string | null;
+  bostaError: string | null;
   subtotal: number;
   shippingFee: number;
   total: number;
@@ -114,6 +121,27 @@ function OrderDetails({ order, onClose }: { order: Order; onClose: () => void })
   const [verified, setVerified] = useState(false);
   const [refundNote, setRefundNote] = useState(order.refundNote ?? "");
   const [moneyReturned, setMoneyReturned] = useState(false);
+  const sendToBosta = () => {
+    setError("");
+    setMessage("");
+    startTransition(async () => {
+      try {
+        const result = await sendOrderToBosta(order.id);
+        if (!result.success) {
+          setError(result.error ?? "Could not send this order to Bosta.");
+          router.refresh();
+          return;
+        }
+        setMessage(result.trackingNumber
+          ? `Sent to Bosta. Tracking number: ${result.trackingNumber}`
+          : "Sent to Bosta successfully.");
+        router.refresh();
+      } catch {
+        setError("Could not confirm the Bosta shipment result. Check Bosta before retrying.");
+        router.refresh();
+      }
+    });
+  };
   const savePayment = () => {
     setError("");
     setMessage("");
@@ -325,6 +353,30 @@ function OrderDetails({ order, onClose }: { order: Order; onClose: () => void })
           <Truck size={18} />
           عرض بوليصة الشحن
         </Link>
+        {order.bostaShipmentId ? (
+          <section className="mt-3 rounded-xl border border-green-200 bg-green-50 p-4 text-sm text-green-900">
+            <p className="font-extrabold">تم الإرسال إلى بوسطة</p>
+            {order.bostaTrackingNumber && <p className="mt-1">رقم التتبع: {order.bostaTrackingNumber}</p>}
+            <p className="mt-1 text-xs">معرّف الشحنة: {order.bostaShipmentId}</p>
+          </section>
+        ) : order.bostaShipmentStatus === "UNKNOWN" ? (
+          <p className="mt-3 rounded-xl bg-amber-50 p-4 text-sm font-bold text-amber-900">
+            نتيجة إنشاء الشحنة غير مؤكدة. راجع لوحة بوسطة قبل إعادة المحاولة.
+            {order.bostaError && <span className="mt-2 block text-xs font-normal">{order.bostaError}</span>}
+          </p>
+        ) : order.bostaShipmentStatus === "CREATING" ? (
+          <p className="mt-3 rounded-xl bg-amber-50 p-4 text-sm font-bold text-amber-900">جاري إنشاء الشحنة في بوسطة.</p>
+        ) : (
+          <button
+            type="button"
+            disabled={pending || order.refundStatus !== "NONE" || !["PENDING_CONFIRMATION", "CONFIRMED", "PROCESSING"].includes(order.status) || !order.bostaCityId || !order.bostaDistrictId}
+            onClick={sendToBosta}
+            className="mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#171411] px-4 font-bold text-white disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            {pending ? <LoaderCircle size={17} className="animate-spin" /> : <Truck size={17} />}
+            {order.status === "PENDING_CONFIRMATION" ? "تأكيد الطلب وإرساله لبوسطة" : "إرسال الطلب إلى بوسطة"}
+          </button>
+        )}
         {/* Payment */}
         <section className="mt-4 rounded-xl border border-neutral-200 p-4">
           <h3 className="mb-4 flex items-center gap-2 font-extrabold">
@@ -632,7 +684,7 @@ export default function OrdersManager({ orders }: Props) {
       </div>
       {selected && (
         <OrderDetails
-          key={`${selected.id}-${selected.paymentStatus}-${selected.status}-${selected.refundStatus ?? "NONE"}`}
+          key={`${selected.id}-${selected.paymentStatus}-${selected.status}-${selected.refundStatus ?? "NONE"}-${selected.bostaShipmentId ?? selected.bostaShipmentStatus ?? ""}`}
           order={selected}
           onClose={() => setSelectedId(null)}
         />

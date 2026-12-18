@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 import {
   ShieldCheck,
@@ -31,7 +30,7 @@ export default function PrivacyPage({ locale }: Props) {
     encodeURIComponent(
       ar
         ? "أهلاً وسامة برفيوم، عندي استفسار عن سياسة الخصوصية وبياناتي."
-        : "Hello Wasama Perfume, I have a privacy-related question."
+        : "Hello Wasama Perfume, I have a privacy-related question.",
     );
 
   const content = ar
@@ -40,69 +39,68 @@ export default function PrivacyPage({ locale }: Props) {
         title: "خصوصيتك",
         accent: "مهمة عندنا.",
         description:
-          "بنوضحلك هنا إيه البيانات اللي ممكن نجمعها أثناء استخدام المتجر، وليه بنحتاجها، وإزاي تقدر تتواصل معانا بخصوصها.",
+          "بنوضحلك البيانات اللي بنحتاجها أثناء استخدام متجر وسامة برفيوم، وإزاي بنستخدمها لحماية طلبك وتسهيل تجربة التسوق.",
         introLabel: "YOUR PRIVACY MATTERS",
         introTitle: "الوضوح والثقة جزء من تجربة وسامة.",
         introDescription:
-          "المعلومات التالية بتشرح الممارسات المقترحة للتعامل مع بيانات العملاء أثناء تصفح المتجر وإتمام الطلبات. لازم تتراجع مع طريقة التشغيل الفعلية قبل اعتمادها كسياسة نهائية.",
+          "بنحرص على التعامل مع بياناتك بالقدر اللازم لتقديم خدمات المتجر، وتنفيذ طلباتك، والتواصل معاك بخصوص الشحن وخدمة العملاء، مع مراعاة حقوقك المتعلقة ببياناتك الشخصية.",
         sectionsLabel: "OUR PRIVACY PRACTICES",
         sectionsTitle: "كيف نتعامل مع بياناتك؟",
         sections: [
           {
             title: "البيانات التي نجمعها",
             description:
-              "عند إتمام طلب، قد نطلب الاسم ورقم الهاتف وعنوان التوصيل وتفاصيل المنتجات المطلوبة. وقد تُجمع بيانات تقنية محدودة لازمة لتشغيل الموقع وحمايته.",
+              "عند تقديم طلب، قد نحتاج إلى اسمك ورقم هاتفك وعنوان التوصيل وتفاصيل المنتجات المطلوبة. وقد تتم معالجة بعض البيانات التقنية اللازمة لتشغيل الموقع وتحسين أدائه وحمايته.",
             icon: "database",
           },
           {
             title: "استخدام البيانات",
             description:
-              "نستخدم بيانات الطلبات لمعالجة المشتريات، والتواصل بشأن حالة الطلب، وتنسيق الشحن والتوصيل، والرد على استفسارات خدمة العملاء.",
+              "نستخدم بياناتك لمعالجة الطلب، ومراجعة تفاصيله، والتواصل معك لتأكيده، وتجهيز الشحنة، وتنسيق التوصيل، والرد على استفساراتك المتعلقة بخدمات المتجر.",
             icon: "shopping",
           },
           {
             title: "بيانات الدفع",
             description:
-              "يتم الدفع مقدمًا عبر فودافون كاش أو إنستاباي، ويُرسل العميل إثبات التحويل عبر واتساب. تتم مراجعة التحويل قبل تأكيد الطلب. لا تطلب عملية الدفع هذه إدخال بيانات البطاقة البنكية داخل المتجر.",
+              "يوفر المتجر الدفع عند الاستلام فقط. لا نطلب منك تحويل أموال مقدمًا أو إرسال بيانات بطاقة بنكية لإتمام الطلب. يتم سداد إجمالي الطلب شاملًا تكلفة الشحن عند استلام الشحنة.",
             icon: "payment",
           },
           {
             title: "مشاركة البيانات",
             description:
-              "قد نحتاج لمشاركة بيانات التوصيل الضرورية مع شركة الشحن أو مزودي الخدمات المشاركين في تنفيذ الطلب. ويجب تحديد الجهات الفعلية وأغراض المشاركة قبل نشر السياسة.",
+              "قد تتم مشاركة البيانات الضرورية لتنفيذ طلبك مع شركة الشحن بوسطة، مثل اسم المستلم ورقم الهاتف وعنوان التوصيل، وكذلك مع مزودي الخدمات التقنية الذين يساعدون في تشغيل الموقع، وذلك في حدود ما يلزم لتقديم الخدمة.",
             icon: "share",
           },
           {
             title: "حماية المعلومات",
             description:
-              "نسعى لتطبيق تدابير تقنية وتنظيمية مناسبة للحد من الوصول غير المصرح به إلى بيانات العملاء. لا يمكن ضمان أمان أي نظام إلكتروني بصورة مطلقة.",
+              "نعمل على حماية بيانات العملاء من الوصول أو الاستخدام غير المصرح به، ونتخذ تدابير مناسبة بحسب طبيعة البيانات والخدمات المستخدمة. ومع ذلك، لا يمكن ضمان أمان نقل البيانات أو تخزينها عبر الإنترنت بصورة مطلقة.",
             icon: "security",
           },
           {
             title: "ملفات تعريف الارتباط",
             description:
-              "قد يستخدم الموقع ملفات تعريف الارتباط أو وسائل تخزين مشابهة لتشغيل الوظائف الأساسية. يجب الإفصاح عن أي أدوات تحليلات أو تسويق تُستخدم فعليًا، مع توفير خيارات الموافقة عند لزومها.",
+              "قد يستخدم الموقع ملفات تعريف الارتباط أو تقنيات تخزين مشابهة لتشغيل الوظائف الأساسية وتحسين تجربة التصفح. وقد تختلف هذه التقنيات بحسب الخدمات والأدوات المستخدمة فعليًا على الموقع.",
             icon: "cookies",
           },
           {
             title: "حقوقك وطلباتك",
             description:
-              "يمكنك التواصل معنا للاستفسار عن بياناتك أو طلب تصحيحها أو حذفها، وفق الالتزامات القانونية ومتطلبات الاحتفاظ اللازمة للمعاملات.",
+              "يمكنك التواصل معنا للاستفسار عن بياناتك الشخصية أو طلب تصحيحها أو حذفها، مع مراعاة الالتزامات القانونية وسجلات الطلبات التي قد يلزم الاحتفاظ بها. سنتعامل مع طلبك وفقًا للقوانين المعمول بها.",
             icon: "rights",
           },
           {
             title: "تحديث السياسة",
             description:
-              "قد تتغير هذه السياسة عند تحديث خدمات المتجر أو طرق معالجة البيانات. يجب توضيح تاريخ آخر تحديث عند اعتماد النسخة النهائية.",
+              "قد نقوم بتحديث سياسة الخصوصية عند تطوير خدمات المتجر أو تغيير طريقة التعامل مع البيانات. سيتم نشر النسخة المحدثة على هذه الصفحة مع توضيح تاريخ آخر تحديث.",
             icon: "document",
           },
         ],
-        noticeTitle: "ملاحظة قبل اعتماد السياسة",
+        noticeTitle: "خصوصيتك مسؤوليتنا",
         notice:
-          "لازم نحدد بصورة نهائية مدة الاحتفاظ ببيانات العملاء، خدمات الاستضافة والتحليلات المستخدمة، الجهات التي تستقبل البيانات، وطريقة التعامل مع طلبات الحذف والتصحيح. كما يجب مراجعة النص وفق القوانين المصرية المطبقة.",
+          "نطلب البيانات الضرورية فقط لتقديم خدمات المتجر وتنفيذ الطلبات والتواصل مع العملاء. يُرجى التأكد من صحة بيانات التواصل وعنوان التوصيل عند تقديم الطلب، والتواصل معنا إذا كان لديك أي استفسار أو طلب متعلق ببياناتك الشخصية.",
         contactTitle: "عندك سؤال عن بياناتك؟",
-        contactDescription:
-          "تقدر تتواصل مع وسامة برفيوم للاستفسار عن الخصوصية أو طلب مراجعة بياناتك.",
+        contactDescription: "تقدر تتواصل مع وسامة برفيوم للاستفسار عن الخصوصية أو طلب مراجعة بياناتك الشخصية.",
         contactButton: "تواصل عبر واتساب",
         termsButton: "الشروط والأحكام",
       }
@@ -111,69 +109,69 @@ export default function PrivacyPage({ locale }: Props) {
         title: "Your privacy",
         accent: "matters to us.",
         description:
-          "Learn what information may be collected when you use our store, why it is needed, and how to contact us about your data.",
+          "Learn what information Wasama Perfume needs when you use our store and how it is used to process your orders and support your shopping experience.",
         introLabel: "YOUR PRIVACY MATTERS",
         introTitle: "Transparency and trust are part of Wasama.",
         introDescription:
-          "The information below outlines proposed practices for handling customer information while browsing and placing orders. These practices must be checked against actual operations before publication as a final policy.",
+          "We aim to handle your information only as needed to provide our store services, fulfill orders, and communicate with you about delivery and customer support, while respecting your rights regarding personal information.",
         sectionsLabel: "OUR PRIVACY PRACTICES",
         sectionsTitle: "How we handle your information",
         sections: [
           {
             title: "Information we collect",
             description:
-              "When you place an order, we may collect your name, phone number, delivery address, and order details. Limited technical information may also be processed to operate and protect the website.",
+              "When you place an order, we may need your name, phone number, delivery address, and order details. Limited technical information may also be processed to operate, improve, and protect the website.",
             icon: "database",
           },
           {
             title: "How we use information",
             description:
-              "Order information is used to process purchases, communicate order updates, arrange delivery, and respond to customer support inquiries.",
+              "We use your information to process your order, review its details, contact you for confirmation, prepare your shipment, arrange delivery, and respond to customer service inquiries.",
             icon: "shopping",
           },
           {
             title: "Payment information",
             description:
-              "Customers pay in advance via Vodafone Cash or InstaPay and send transfer proof through WhatsApp. Payments are verified before orders are confirmed. This payment process does not require entering bank card details on our website.",
+              "Our store currently offers cash on delivery only. We do not ask you to transfer money in advance or submit bank card details to place an order. The full order total, including shipping, is paid upon delivery.",
             icon: "payment",
           },
           {
             title: "Information sharing",
             description:
-              "Necessary delivery information may be shared with shipping companies or service providers involved in fulfilling orders. Actual recipients and purposes must be confirmed before this policy is published.",
+              "Information necessary to fulfill your order may be shared with Bosta, our shipping provider, such as the recipient's name, phone number, and delivery address. Necessary information may also be processed by technical service providers that help operate our website.",
             icon: "share",
           },
           {
             title: "Information security",
             description:
-              "We aim to apply appropriate technical and organizational safeguards to reduce unauthorized access to customer data. No electronic system can be guaranteed completely secure.",
+              "We work to protect customer information against unauthorized access or use and apply appropriate safeguards based on the nature of the information and services involved. However, no online transmission or storage system can be guaranteed completely secure.",
             icon: "security",
           },
           {
             title: "Cookies and similar technologies",
             description:
-              "The website may use cookies or similar storage for essential functionality. Any analytics or marketing technologies actually deployed must be disclosed, with consent options where required.",
+              "Our website may use cookies or similar storage technologies to support essential functions and improve the browsing experience. The technologies used may depend on the services and tools actually active on the website.",
             icon: "cookies",
           },
           {
             title: "Your data rights",
             description:
-              "You may contact us to ask about your personal information or request correction or deletion, subject to applicable law and necessary transaction-record retention.",
+              "You may contact us to ask about your personal information or request its correction or deletion, subject to legal obligations and order records that may need to be retained. We will handle your request in accordance with applicable law.",
             icon: "rights",
           },
           {
             title: "Policy updates",
             description:
-              "This policy may change as our services or data practices evolve. The final published policy should clearly state its last updated date.",
+              "We may update this Privacy Policy as our services or data practices change. The updated version will be published on this page together with its latest update date.",
             icon: "document",
           },
         ],
-        noticeTitle: "Before this policy is finalized",
+        noticeTitle: "Your privacy matters to us",
         notice:
-          "We must confirm customer data retention periods, hosting and analytics providers, actual data recipients, and procedures for correction and deletion requests. The text also requires review against applicable Egyptian laws.",
+          "We aim to request only the information needed to provide our store services, fulfill orders, and communicate with customers. Please make sure your contact details and delivery address are accurate, and contact us if you have any questions or requests concerning your personal information.",
         contactTitle: "Questions about your data?",
         contactDescription:
-          "Contact Wasama Perfume with privacy inquiries or requests relating to your information.",
+          "Contact Wasama Perfume with privacy inquiries or requests relating to your personal information.",
         contactButton: "Chat on WhatsApp",
         termsButton: "Terms & Conditions",
       };
@@ -190,10 +188,7 @@ export default function PrivacyPage({ locale }: Props) {
   };
 
   return (
-    <main
-      dir={ar ? "rtl" : "ltr"}
-      className="overflow-hidden bg-white text-[#1c1916]"
-    >
+    <main dir={ar ? "rtl" : "ltr"} className="overflow-hidden bg-white text-[#1c1916]">
       {/* HERO */}
       <section className="relative overflow-hidden bg-[#faf7f2] px-5 py-20 sm:px-8 sm:py-28 lg:py-32">
         <div className="pointer-events-none absolute -top-32 left-0 h-80 w-80 rounded-full bg-[#b8844f]/10 blur-3xl" />
@@ -202,9 +197,7 @@ export default function PrivacyPage({ locale }: Props) {
         <div className="relative mx-auto max-w-6xl text-center">
           <div className="mb-7 flex items-center justify-center gap-4">
             <span className="h-px w-10 bg-[#b8844f]" />
-            <span className="text-[11px] font-bold tracking-[0.2em] text-[#b8844f]">
-              {content.eyebrow}
-            </span>
+            <span className="text-[11px] font-bold tracking-[0.2em] text-[#b8844f]">{content.eyebrow}</span>
             <span className="h-px w-10 bg-[#b8844f]" />
           </div>
 
@@ -214,14 +207,10 @@ export default function PrivacyPage({ locale }: Props) {
 
           <h1 className="text-4xl font-extrabold leading-[1.4] sm:text-5xl lg:text-6xl">
             {content.title}
-            <span className="block text-[#b8844f]">
-              {content.accent}
-            </span>
+            <span className="block text-[#b8844f]">{content.accent}</span>
           </h1>
 
-          <p className="mx-auto mt-7 max-w-2xl text-sm leading-8 text-[#746d65] sm:text-base">
-            {content.description}
-          </p>
+          <p className="mx-auto mt-7 max-w-2xl text-sm leading-8 text-[#746d65] sm:text-base">{content.description}</p>
         </div>
       </section>
 
@@ -229,17 +218,11 @@ export default function PrivacyPage({ locale }: Props) {
       <section className="px-5 py-16 sm:px-8 sm:py-20">
         <div className="mx-auto grid max-w-6xl items-center gap-8 border-b border-[#eee7dd] pb-16 md:grid-cols-2 md:gap-16">
           <div>
-            <p className="mb-5 text-xs font-bold tracking-[0.2em] text-[#b8844f]">
-              {content.introLabel}
-            </p>
-            <h2 className="text-3xl font-extrabold leading-[1.5] sm:text-4xl">
-              {content.introTitle}
-            </h2>
+            <p className="mb-5 text-xs font-bold tracking-[0.2em] text-[#b8844f]">{content.introLabel}</p>
+            <h2 className="text-3xl font-extrabold leading-[1.5] sm:text-4xl">{content.introTitle}</h2>
           </div>
 
-          <p className="text-base leading-9 text-[#746d65]">
-            {content.introDescription}
-          </p>
+          <p className="text-base leading-9 text-[#746d65]">{content.introDescription}</p>
         </div>
       </section>
 
@@ -247,18 +230,13 @@ export default function PrivacyPage({ locale }: Props) {
       <section className="px-5 pb-20 sm:px-8 sm:pb-28">
         <div className="mx-auto max-w-6xl">
           <div className="mb-12 text-center">
-            <p className="mb-5 text-xs font-bold tracking-[0.2em] text-[#b8844f]">
-              {content.sectionsLabel}
-            </p>
-            <h2 className="text-3xl font-extrabold sm:text-4xl">
-              {content.sectionsTitle}
-            </h2>
+            <p className="mb-5 text-xs font-bold tracking-[0.2em] text-[#b8844f]">{content.sectionsLabel}</p>
+            <h2 className="text-3xl font-extrabold sm:text-4xl">{content.sectionsTitle}</h2>
           </div>
 
           <div className="grid gap-5 md:grid-cols-2">
             {content.sections.map((section, index) => {
-              const Icon =
-                icons[section.icon as keyof typeof icons];
+              const Icon = icons[section.icon as keyof typeof icons];
 
               return (
                 <article
@@ -270,18 +248,12 @@ export default function PrivacyPage({ locale }: Props) {
                       <Icon size={26} strokeWidth={1.5} />
                     </div>
 
-                    <span className="text-xs font-bold text-[#c9b69e]">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
+                    <span className="text-xs font-bold text-[#c9b69e]">{String(index + 1).padStart(2, "0")}</span>
                   </div>
 
-                  <h3 className="mb-4 text-xl font-bold">
-                    {section.title}
-                  </h3>
+                  <h3 className="mb-4 text-xl font-bold">{section.title}</h3>
 
-                  <p className="text-sm leading-8 text-[#746d65]">
-                    {section.description}
-                  </p>
+                  <p className="text-sm leading-8 text-[#746d65]">{section.description}</p>
 
                   <div className="mt-8 h-px w-10 bg-[#b8844f] transition-all duration-300 group-hover:w-20" />
                 </article>
@@ -294,18 +266,11 @@ export default function PrivacyPage({ locale }: Props) {
       {/* NOTICE */}
       <section className="bg-[#faf7f2] px-5 py-16 sm:px-8 sm:py-20">
         <div className="mx-auto flex max-w-5xl items-start gap-5 border-s-4 border-[#b8844f] bg-white p-7 sm:p-10">
-          <ShieldCheck
-            size={28}
-            className="shrink-0 text-[#b8844f]"
-          />
+          <ShieldCheck size={28} className="shrink-0 text-[#b8844f]" />
 
           <div>
-            <h2 className="mb-4 text-xl font-extrabold">
-              {content.noticeTitle}
-            </h2>
-            <p className="text-sm leading-8 text-[#746d65]">
-              {content.notice}
-            </p>
+            <h2 className="mb-4 text-xl font-extrabold">{content.noticeTitle}</h2>
+            <p className="text-sm leading-8 text-[#746d65]">{content.notice}</p>
           </div>
         </div>
       </section>
@@ -313,13 +278,9 @@ export default function PrivacyPage({ locale }: Props) {
       {/* CTA */}
       <section className="bg-[#1c1916] px-5 py-20 text-center text-white sm:px-8 sm:py-24">
         <div className="mx-auto max-w-3xl">
-          <p className="mb-6 text-xs font-bold tracking-[0.25em] text-[#c9a470]">
-            WASAMA PERFUME
-          </p>
+          <p className="mb-6 text-xs font-bold tracking-[0.25em] text-[#c9a470]">WASAMA PERFUME</p>
 
-          <h2 className="text-3xl font-extrabold leading-[1.5] sm:text-4xl">
-            {content.contactTitle}
-          </h2>
+          <h2 className="text-3xl font-extrabold leading-[1.5] sm:text-4xl">{content.contactTitle}</h2>
 
           <p className="mx-auto mt-5 max-w-xl text-sm leading-8 text-[#b9b1a6] sm:text-base">
             {content.contactDescription}

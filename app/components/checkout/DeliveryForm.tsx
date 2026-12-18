@@ -70,11 +70,12 @@ export default function DeliveryForm({
   );
 
   function handleCityChange(value: string) {
+    const selected = bostaCities.find((city) => city.cityId === value);
     update("bostaCityId", value);
     update("bostaDistrictId", "");
     update("bostaZoneId", "");
     update("city", "");
-    update("governorate", "");
+    update("governorate", selected?.cityName ?? "");
   }
 
   function handleDistrictChange(value: string) {
@@ -190,7 +191,7 @@ export default function DeliveryForm({
         {/* Bosta city */}
         <div>
           <label htmlFor="bostaCity" className={labelClass}>
-            {ar ? "المدينة" : "City"} *
+            {ar ? "المحافظة" : "Governorate"} *
           </label>
 
           <select
@@ -205,7 +206,7 @@ export default function DeliveryForm({
             }
           >
             <option value="">
-              {ar ? "اختر المدينة" : "Select city"}
+              {ar ? "اختر المحافظة" : "Select governorate"}
             </option>
 
             {bostaCities.map((city) => (

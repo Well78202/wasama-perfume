@@ -2,6 +2,7 @@
 import type {
   CheckoutForm,
   CheckoutRow,
+  PublicPaymentSettings,
 } from "./checkout.types";
 
 const EGYPTIAN_MOBILE_REGEX = /^01[0125][0-9]{8}$/;
@@ -44,10 +45,25 @@ export function isValidCart(rows: CheckoutRow[]): boolean {
 
 export function isPaymentMethodAvailable(
   paymentMethod: CheckoutForm["paymentMethod"],
+  settings: PublicPaymentSettings,
 ): boolean {
-  return paymentMethod === "CASH_ON_DELIVERY";
+  if (paymentMethod === "CASH_ON_DELIVERY") return true;
+  if (paymentMethod === "VODAFONE_CASH") {
+    return settings.vodafoneCashEnabled && Boolean(settings.vodafoneCashNumber.trim());
+  }
+  return settings.instapayEnabled && Boolean(settings.instapayAddress.trim());
 }
 
-export function getAvailablePaymentMethods(): CheckoutForm["paymentMethod"][] {
-  return ["CASH_ON_DELIVERY"];
+export function getAvailablePaymentMethods(
+  settings: PublicPaymentSettings,
+): CheckoutForm["paymentMethod"][] {
+  return [
+    "CASH_ON_DELIVERY",
+    ...(settings.vodafoneCashEnabled && settings.vodafoneCashNumber.trim()
+      ? ["VODAFONE_CASH" as const]
+      : []),
+    ...(settings.instapayEnabled && settings.instapayAddress.trim()
+      ? ["INSTAPAY" as const]
+      : []),
+  ];
 }

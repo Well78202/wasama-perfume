@@ -8,6 +8,7 @@ import type { Locale } from "@/lib/translations";
 
 import {
   INITIAL_CHECKOUT_FORM,
+  EMPTY_PAYMENT_SETTINGS,
   CHECKOUT_SESSION_KEY,
   type CartProduct,
   type BostaLocation,
@@ -49,9 +50,7 @@ export default function CheckoutPageContent({ locale }: { locale: Locale }) {
 
   const [locationsError, setLocationsError] = useState(false);
 
-  const [paymentSettings, setPaymentSettings] = useState<PublicPaymentSettings>({
-    whatsapp: "",
-  });
+  const [paymentSettings, setPaymentSettings] = useState<PublicPaymentSettings>(EMPTY_PAYMENT_SETTINGS);
 
   const [form, setForm] = useState<CheckoutForm>(INITIAL_CHECKOUT_FORM);
 
@@ -250,7 +249,7 @@ export default function CheckoutPageContent({ locale }: { locale: Locale }) {
 
   const cartValid = isValidCart(rows);
 
-  const paymentAvailable = isPaymentMethodAvailable(form.paymentMethod);
+  const paymentAvailable = isPaymentMethodAvailable(form.paymentMethod, paymentSettings);
 
   const phoneValid = isValidPhoneNumbers(form);
 
@@ -331,9 +330,7 @@ export default function CheckoutPageContent({ locale }: { locale: Locale }) {
         ...form,
 
         // لم نعد نستخدم المحافظة في تحديد الشحن
-        governorate: "",
-
-        paymentMethod: "CASH_ON_DELIVERY" as const,
+        paymentMethod: form.paymentMethod,
 
         customerName: form.customerName.trim(),
 
@@ -417,7 +414,7 @@ export default function CheckoutPageContent({ locale }: { locale: Locale }) {
         throw new Error(result.error || "order_failed");
       }
 
-      if (!result.orderNumber || typeof result.total !== "number" || !result.whatsappUrl) {
+      if (!result.orderNumber || typeof result.total !== "number" || !result.whatsappUrl || !result.paymentMethod) {
         throw new Error("invalid_order_response");
       }
 
@@ -425,6 +422,9 @@ export default function CheckoutPageContent({ locale }: { locale: Locale }) {
         orderNumber: result.orderNumber,
         total: result.total,
         whatsappUrl: result.whatsappUrl,
+        paymentMethod: result.paymentMethod,
+        paymentDestination: result.paymentDestination ?? null,
+        paymentInstructions: result.paymentInstructions ?? "",
       };
 
       setCreatedOrder(order);
@@ -521,6 +521,7 @@ export default function CheckoutPageContent({ locale }: { locale: Locale }) {
             <PaymentMethod
               locale={locale}
               paymentMethod={form.paymentMethod}
+            settings={paymentSettings}
               onMethodChange={(method) => {
                 update("paymentMethod", method);
               }}

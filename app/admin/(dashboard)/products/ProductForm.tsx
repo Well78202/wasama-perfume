@@ -28,6 +28,12 @@ export type EditableProduct = {
   price: string;
   oldPrice: string | null;
   volume: number | null;
+  weight: number | null;
+  length: number | null;
+  width: number | null;
+  height: number | null;
+  bostaProductId: string | null;
+  bostaSyncedAt: string | null;
   categoryId: string;
   isActive: boolean;
   isFeatured: boolean;
@@ -38,6 +44,7 @@ export type EditableProduct = {
 type Props = {
   categories: Option[];
   product?: EditableProduct;
+  bostaSyncEnabled: boolean;
 };
 
 const initialState: ProductFormState = {
@@ -49,7 +56,7 @@ const inputClass =
 
 const labelClass = "block min-w-0 text-sm font-bold text-[#171411]";
 
-export default function ProductForm({ categories, product }: Props) {
+export default function ProductForm({ categories, product, bostaSyncEnabled }: Props) {
   const action = product ? updateProduct.bind(null, product.id) : createProduct;
 
   const [state, formAction, pending] = useActionState(action, initialState);
@@ -129,8 +136,9 @@ export default function ProductForm({ categories, product }: Props) {
                 name="sku"
                 dir="ltr"
                 defaultValue={product?.sku ?? ""}
+                readOnly={Boolean(product?.bostaProductId || product?.bostaSyncedAt)}
                 className={inputClass}
-                placeholder="WS-001"
+                placeholder="اتركه فارغًا لاستخدام كود المنتج تلقائيًا"
               />
             </label>
 
@@ -278,6 +286,37 @@ export default function ProductForm({ categories, product }: Props) {
                 placeholder="650"
               />
             </label>
+          </div>
+        </section>
+
+        {/* Bosta fulfillment measurements */}
+        <section className="rounded-2xl border border-black/5 bg-white p-4 sm:p-7">
+          <h2 className="mb-2 text-lg font-extrabold">بيانات بوسطة</h2>
+          <p className="mb-6 text-sm text-neutral-500">
+            أدخل وزن المنتج بالجرام وأبعاده بالسنتيمتر لعرضه في كتالوج بوسطة وحساب الشحن.
+          </p>
+          <div className="grid gap-5 sm:grid-cols-2">
+            {[
+              { name: "weight", label: "الوزن (جرام)", value: product?.weight },
+              { name: "length", label: "الطول (سم)", value: product?.length },
+              { name: "width", label: "العرض (سم)", value: product?.width },
+              { name: "height", label: "الارتفاع (سم)", value: product?.height },
+            ].map((measurement) => (
+              <label key={measurement.name} className={labelClass}>
+                {measurement.label} *
+                <input
+                  name={measurement.name}
+                  type="number"
+                  min="1"
+                  max={measurement.name === "weight" ? "999999" : "9999"}
+                  step="1"
+                  required={bostaSyncEnabled}
+                  dir="ltr"
+                  defaultValue={measurement.value ?? ""}
+                  className={inputClass}
+                />
+              </label>
+            ))}
           </div>
         </section>
 

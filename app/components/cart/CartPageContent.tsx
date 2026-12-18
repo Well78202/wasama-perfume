@@ -312,13 +312,13 @@ export default function CartPageContent({
                 </div>
 
                 <p className="text-sm font-semibold text-[#a66d36]">
-                  {ar ? "الدفع عند الاستلام فقط" : "Cash on Delivery Only"}
+                  {ar ? "طرق دفع متعددة" : "Payment options available"}
                 </p>
 
                 <p className="mt-2 text-xs leading-6 text-neutral-600">
                   {ar
-                    ? "ادفع قيمة طلبك ومصاريف الشحن عند استلام العطور. سيتم تأكيد الطلب معك قبل الشحن."
-                    : "Pay for your order and shipping when you receive your perfumes. We will confirm your order before shipping."}
+                    ? "اختر طريقة الدفع المناسبة لك عند إتمام الطلب."
+                    : "Choose your preferred payment method at checkout."}
                 </p>
               </div>
 

@@ -28,6 +28,8 @@ export function isPaymentMethodAvailable(
   settings: StoreSettingsData,
   method: string
 ) {
+  if (method === "CASH_ON_DELIVERY") return true;
+
   if (method === "VODAFONE_CASH") {
     return (
       settings.vodafoneCashEnabled &&

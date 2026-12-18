@@ -94,9 +94,9 @@ const content = ar
         },
       ],
 
-      noticeTitle: "الدفع عند الاستلام فقط",
+      noticeTitle: "طرق الدفع",
       notice:
-        "وسامة برفيوم بتوفر الدفع عند الاستلام فقط. مش مطلوب منك تحويل أي مبالغ مقدمًا. بعد تسجيل الطلب، فريقنا هيتواصل معاك لتأكيد الأوردر والعنوان قبل التجهيز والشحن. هتدفع إجمالي المنتجات بالإضافة إلى تكلفة الشحن الموضحة عند استلام طلبك.",
+        "تقدر تختار الدفع عند الاستلام أو التحويل عبر فودافون كاش وإنستاباي إذا كانت الطريقة متاحة عند إتمام الطلب. لو اخترت التحويل، اتبع التعليمات الظاهرة وأرسل إيصال الدفع عبر واتساب لتأكيده.",
 
       ctaTitle: "عندك سؤال عن الشحن؟",
       ctaDescription:
@@ -163,9 +163,9 @@ const content = ar
         },
       ],
 
-      noticeTitle: "Cash on delivery only",
+      noticeTitle: "Payment options",
       notice:
-        "Wasama Perfume accepts cash on delivery only. No advance payment or bank transfer is required. After you place your order, our team will contact you to confirm your order and delivery address before preparation and shipping. You pay the full product total plus the displayed shipping fee when your order arrives.",
+        "Choose cash on delivery or transfer through Vodafone Cash or InstaPay when available at checkout. For a transfer, follow the displayed instructions and send the receipt through WhatsApp so we can verify it.",
 
       ctaTitle: "Questions about delivery?",
       ctaDescription:

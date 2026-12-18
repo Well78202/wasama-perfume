@@ -21,10 +21,10 @@ const STEPS = [
   },
   {
     icon: Banknote,
-    arTitle: "2. الدفع عند الاستلام",
-    enTitle: "2. Cash on delivery",
-    arText: "ادفع قيمة الطلب والشحن عند الاستلام",
-    enText: "Pay for your order and shipping upon delivery",
+    arTitle: "2. طرق الدفع",
+    enTitle: "2. Payment method",
+    arText: "اختر الدفع عند الاستلام أو التحويل الإلكتروني",
+    enText: "Choose cash on delivery or electronic transfer",
   },
   {
     icon: PackageCheck,

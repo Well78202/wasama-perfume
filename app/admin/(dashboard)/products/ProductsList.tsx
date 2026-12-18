@@ -1,8 +1,9 @@
 
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, useTransition } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   Search,
   Plus,
@@ -10,9 +11,11 @@ import {
   Pencil,
   Eye,
   SlidersHorizontal,
+  RefreshCw,
 } from "lucide-react";
 
 import DeleteProductButton from "./DeleteProductButton";
+import { syncCatalogWithBosta } from "./actions";
 
 type Product = {
   id: string;
@@ -27,6 +30,8 @@ type Product = {
   isFeatured: boolean;
   isBestSeller: boolean;
   hasSeo?: boolean;
+  bostaSyncedAt: string | null;
+  bostaSyncError: string | null;
 };
 
 type Filter =
@@ -45,13 +50,35 @@ const money = (value: number) =>
 
 export default function ProductsList({
   products,
+  bostaSyncEnabled,
 }: {
   products: Product[];
+  bostaSyncEnabled: boolean;
 }) {
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState<Filter>("all");
   const [categoryFilter, setCategoryFilter] =
     useState("all");
+  const [isSyncing, startSync] = useTransition();
+  const [syncResult, setSyncResult] = useState<string | null>(null);
+  const router = useRouter();
+
+  function syncCatalog() {
+    startSync(async () => {
+      setSyncResult(null);
+      try {
+        const result = await syncCatalogWithBosta();
+        if (!result.enabled) {
+          setSyncResult("مزامنة بوسطة غير مفعّلة. لن يتم إرسال أي طلبات إلى بوسطة.");
+          return;
+        }
+        setSyncResult(`تمت مزامنة ${result.synced} منتج، وتعذر مزامنة ${result.failed}.`);
+        router.refresh();
+      } catch {
+        setSyncResult("تعذرت مزامنة المنتجات. راجع إعداد BOSTA_FULFILLMENT_API_KEY وحاول مرة أخرى.");
+      }
+    });
+  }
 
   const categories = useMemo(() => {
     return [
@@ -130,17 +157,27 @@ export default function ProductsList({
           </p>
         </div>
 
-        <Link
-          href="/admin/products/new"
-          className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#171411] px-5 text-sm font-bold text-white transition hover:bg-[#352b23]"
-        >
-          <Plus
-            size={18}
-            className="text-[#d5a86e]"
-          />
-          إضافة منتج
-        </Link>
+        <div className="flex flex-wrap gap-3">
+          <button
+            type="button"
+            onClick={syncCatalog}
+            disabled={isSyncing || !bostaSyncEnabled}
+            className="flex min-h-12 items-center justify-center gap-2 rounded-xl border border-[#a66d36] px-5 text-sm font-bold text-[#70451e] disabled:opacity-60"
+          >
+            <RefreshCw size={17} className={isSyncing ? "animate-spin" : ""} />
+            {isSyncing ? "جارٍ المزامنة..." : bostaSyncEnabled ? "مزامنة المنتجات مع بوسطة" : "ربط بوسطة غير مفعّل"}
+          </button>
+          <Link
+            href="/admin/products/new"
+            className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#171411] px-5 text-sm font-bold text-white transition hover:bg-[#352b23]"
+          >
+            <Plus size={18} className="text-[#d5a86e]" />
+            إضافة منتج
+          </Link>
+        </div>
       </div>
+
+      {syncResult && <p role="status" className="rounded-xl bg-[#fffaf3] p-3 text-sm">{syncResult}</p>}
 
       {/* Stats */}
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
@@ -300,6 +337,22 @@ export default function ProductsList({
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <span
+                        title={product.bostaSyncError ?? undefined}
+                        className={`rounded-full px-2.5 py-1 text-[11px] font-bold ${
+                          product.bostaSyncError
+                            ? "bg-red-50 text-red-700"
+                            : product.bostaSyncedAt
+                              ? "bg-green-50 text-green-700"
+                              : "bg-amber-50 text-amber-700"
+                        }`}
+                      >
+                        {product.bostaSyncError
+                          ? "تعذرت مزامنة بوسطة"
+                          : product.bostaSyncedAt
+                            ? "متزامن مع بوسطة"
+                            : "بانتظار المزامنة"}
+                      </span>
+                      <span
                         className={`rounded-full px-2.5 py-1 text-[11px] font-bold ${
                           product.isActive
                             ? "bg-green-50 text-green-700"
@@ -329,6 +382,12 @@ export default function ProductsList({
                         </span>
                       )}
                     </div>
+
+                    {product.bostaSyncError && (
+                      <p className="mt-2 text-xs leading-5 text-red-700">
+                        {product.bostaSyncError}
+                      </p>
+                    )}
 
                     <h2 className="mt-3 line-clamp-2 text-base font-extrabold">
                       {product.name}

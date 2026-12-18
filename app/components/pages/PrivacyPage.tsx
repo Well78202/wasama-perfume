@@ -62,7 +62,7 @@ export default function PrivacyPage({ locale }: Props) {
           {
             title: "بيانات الدفع",
             description:
-              "يوفر المتجر الدفع عند الاستلام فقط. لا نطلب منك تحويل أموال مقدمًا أو إرسال بيانات بطاقة بنكية لإتمام الطلب. يتم سداد إجمالي الطلب شاملًا تكلفة الشحن عند استلام الشحنة.",
+              "تتم معالجة الدفع بالطريقة التي تختارها من الخيارات المتاحة عند إتمام الطلب. عند اختيار التحويل عبر فودافون كاش أو إنستاباي، نستخدم بيانات التحويل وإيصال الدفع لتأكيد الطلب.",
             icon: "payment",
           },
           {
@@ -132,7 +132,7 @@ export default function PrivacyPage({ locale }: Props) {
           {
             title: "Payment information",
             description:
-              "Our store currently offers cash on delivery only. We do not ask you to transfer money in advance or submit bank card details to place an order. The full order total, including shipping, is paid upon delivery.",
+              "Payment is handled through the method you select from the options available at checkout. If you choose Vodafone Cash or InstaPay, we use the transfer details and receipt to verify payment.",
             icon: "payment",
           },
           {

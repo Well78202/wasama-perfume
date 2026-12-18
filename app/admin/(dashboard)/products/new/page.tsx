@@ -31,5 +31,10 @@ export default async function NewProductPage() {
     },
   });
 
-  return <ProductForm categories={categories} />;
+  return (
+    <ProductForm
+      categories={categories}
+      bostaSyncEnabled={process.env.BOSTA_FULFILLMENT_SYNC_ENABLED === "true"}
+    />
+  );
 }

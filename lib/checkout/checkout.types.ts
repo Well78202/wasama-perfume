@@ -26,9 +26,17 @@ export type ShippingRate = {
 
 export type PublicPaymentSettings = {
   whatsapp: string;
+  vodafoneCashNumber: string;
+  instapayAddress: string;
+  vodafoneCashEnabled: boolean;
+  instapayEnabled: boolean;
+  paymentInstructions: string;
 };
 
-export type CheckoutPaymentMethod = "CASH_ON_DELIVERY";
+export type CheckoutPaymentMethod =
+  | "CASH_ON_DELIVERY"
+  | "VODAFONE_CASH"
+  | "INSTAPAY";
 
 export type CheckoutForm = {
   customerName: string;
@@ -48,6 +56,9 @@ export type CreatedOrder = {
   orderNumber: string;
   total: number;
   whatsappUrl: string;
+  paymentMethod: CheckoutPaymentMethod;
+  paymentDestination: string | null;
+  paymentInstructions: string;
 };
 
 export type CheckoutRow = CartItem & {
@@ -72,6 +83,11 @@ export type LocationsResponse = {
 
 export const EMPTY_PAYMENT_SETTINGS: PublicPaymentSettings = {
   whatsapp: "",
+  vodafoneCashNumber: "",
+  instapayAddress: "",
+  vodafoneCashEnabled: false,
+  instapayEnabled: false,
+  paymentInstructions: "",
 };
 
 export const INITIAL_CHECKOUT_FORM: CheckoutForm = {

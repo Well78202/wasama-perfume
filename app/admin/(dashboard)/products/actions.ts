@@ -6,6 +6,12 @@ import { z } from "zod";
 
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/admin-auth";
+import {
+  BostaFulfillmentError,
+  deactivateBostaProduct,
+  isBostaFulfillmentSyncEnabled,
+  syncBostaProduct,
+} from "@/lib/bosta-fulfillment";
 
 export type ProductFormState = {
   error: string;
@@ -64,6 +70,11 @@ const productSchema = z.object({
       "حجم العطر يجب أن يكون رقمًا صحيحًا بين 1 و10000 مل",
     ),
 
+  weight: z.string().refine((value) => value === "" || /^[1-9]\d{0,5}$/.test(value)),
+  length: z.string().refine((value) => value === "" || /^[1-9]\d{0,3}$/.test(value)),
+  width: z.string().refine((value) => value === "" || /^[1-9]\d{0,3}$/.test(value)),
+  height: z.string().refine((value) => value === "" || /^[1-9]\d{0,3}$/.test(value)),
+
   categoryId: z.string().min(1),
 
   imageUrls: z
@@ -119,6 +130,10 @@ function readProduct(formData: FormData) {
     oldPrice: field("oldPrice"),
 
     volume: field("volume"),
+    weight: field("weight"),
+    length: field("length"),
+    width: field("width"),
+    height: field("height"),
 
     categoryId: field("categoryId"),
 
@@ -174,7 +189,7 @@ function productFields(data: ProductData) {
     nameEn: data.nameEn,
     slug: data.slug,
 
-    sku: optionalText(data.sku),
+    sku: optionalText(data.sku) ?? (isBostaFulfillmentSyncEnabled() ? data.slug : null),
 
     descriptionAr: optionalText(data.descriptionAr),
     descriptionEn: optionalText(data.descriptionEn),
@@ -188,6 +203,10 @@ function productFields(data: ProductData) {
     price: data.price,
     oldPrice: optionalText(data.oldPrice),
     volume: data.volume ? Number(data.volume) : null,
+    weight: data.weight ? Number(data.weight) : null,
+    length: data.length ? Number(data.length) : null,
+    width: data.width ? Number(data.width) : null,
+    height: data.height ? Number(data.height) : null,
 
     categoryId: data.categoryId,
 
@@ -197,6 +216,83 @@ function productFields(data: ProductData) {
 
     updatedAt: new Date(),
   };
+}
+
+async function syncSavedProductWithBosta(productId: string): Promise<boolean> {
+  if (!isBostaFulfillmentSyncEnabled()) return false;
+
+  const product = await prisma.product.findUnique({
+    where: { id: productId },
+    include: { images: { orderBy: { sortOrder: "asc" }, select: { url: true } } },
+  });
+  if (!product) return false;
+
+  try {
+    const bostaProductId = await syncBostaProduct(product);
+    await prisma.product.update({
+      where: { id: product.id },
+      data: {
+        bostaProductId: bostaProductId ?? undefined,
+        bostaSyncedAt: new Date(),
+        bostaSyncError: null,
+      },
+    });
+    return true;
+  } catch (error) {
+    await prisma.product.update({
+      where: { id: product.id },
+      data: {
+        bostaSyncError:
+          error instanceof Error ? error.message.slice(0, 2000) : "Unknown Bosta sync error",
+      },
+    });
+    return false;
+  }
+}
+
+export async function syncCatalogWithBosta(): Promise<{
+  synced: number;
+  failed: number;
+  enabled: boolean;
+}> {
+  await requireAdmin();
+
+  if (!isBostaFulfillmentSyncEnabled()) {
+    return { synced: 0, failed: 0, enabled: false };
+  }
+
+  const products = await prisma.product.findMany({
+    where: { OR: [{ bostaSyncedAt: null }, { bostaSyncError: { not: null } }] },
+    select: { id: true, sku: true, slug: true },
+    orderBy: { createdAt: "asc" },
+  });
+
+  let synced = 0;
+  let failed = 0;
+  for (const product of products) {
+    try {
+      if (!product.sku) {
+        await prisma.product.update({
+          where: { id: product.id },
+          data: { sku: product.slug },
+        });
+      }
+      if (await syncSavedProductWithBosta(product.id)) synced += 1;
+      else failed += 1;
+    } catch (error) {
+      failed += 1;
+      await prisma.product.update({
+        where: { id: product.id },
+        data: {
+          bostaSyncError:
+            error instanceof Error ? error.message.slice(0, 2000) : "Unknown Bosta sync error",
+        },
+      });
+    }
+  }
+
+  revalidatePath("/admin/products");
+  return { synced, failed, enabled: true };
 }
 
 // ============================================
@@ -214,6 +310,10 @@ function friendlyError(error: unknown): ProductFormState {
     return {
       error: "المنتج غير موجود.",
     };
+  }
+
+  if (error instanceof Error && error.message === "BOSTA_SKU_IMMUTABLE") {
+    return { error: "لا يمكن تغيير SKU بعد ربط المنتج ببوسطة." };
   }
 
   console.error("Product save failed:", error);
@@ -240,6 +340,16 @@ async function validateProduct(
   }
 
   const data = result.data;
+
+  if (
+    isBostaFulfillmentSyncEnabled() &&
+    [data.weight, data.length, data.width, data.height].some((value) => !value)
+  ) {
+    return {
+      success: false,
+      error: "أدخل الوزن والأبعاد المطلوبة لبوسطة قبل الحفظ.",
+    };
+  }
 
   if (!validatePrices(data.price, data.oldPrice)) {
     return {
@@ -277,7 +387,7 @@ export async function createProduct(_state: ProductFormState, formData: FormData
   const data = result.data;
 
   try {
-    await prisma.product.create({
+    const product = await prisma.product.create({
       data: {
         ...productFields(data),
 
@@ -290,7 +400,9 @@ export async function createProduct(_state: ProductFormState, formData: FormData
           })),
         },
       },
+      select: { id: true },
     });
+    await syncSavedProductWithBosta(product.id);
   } catch (error) {
     return friendlyError(error);
   }
@@ -321,6 +433,16 @@ export async function updateProduct(
   const data = result.data;
 
   try {
+    const currentProduct = await prisma.product.findUnique({
+      where: { id },
+      select: { sku: true, bostaProductId: true, bostaSyncedAt: true },
+    });
+    if (!currentProduct) throw new Error("PRODUCT_NOT_FOUND");
+    const submittedSku = optionalText(data.sku) ?? data.slug;
+    if ((currentProduct.bostaProductId || currentProduct.bostaSyncedAt) && submittedSku !== currentProduct.sku) {
+      throw new Error("BOSTA_SKU_IMMUTABLE");
+    }
+
     await prisma.$transaction(async (tx) => {
       const existing = await tx.product.findUnique({
         where: { id },
@@ -385,6 +507,7 @@ export async function updateProduct(
         }
       }
     });
+    await syncSavedProductWithBosta(id);
   } catch (error) {
     return friendlyError(error);
   }
@@ -413,6 +536,35 @@ export async function deleteProduct(productId: string): Promise<{
   }
 
   try {
+    const productToDelete = await prisma.product.findUnique({
+      where: { id: productId },
+      select: { sku: true, bostaSyncedAt: true },
+    });
+    if (!productToDelete) {
+      return { success: false, error: "المنتج غير موجود." };
+    }
+
+    const orderItemsCount = await prisma.orderItem.count({ where: { productId } });
+    if (orderItemsCount > 0) {
+      return {
+        success: false,
+        error: "لا يمكن حذف المنتج لأنه مرتبط بطلبات سابقة.",
+      };
+    }
+
+    if (productToDelete.bostaSyncedAt && productToDelete.sku) {
+      try {
+        await deactivateBostaProduct(productToDelete.sku);
+      } catch (error) {
+        if (!(error instanceof BostaFulfillmentError) || error.status !== 404) {
+          return {
+            success: false,
+            error: "تعذر إخفاء المنتج في بوسطة؛ لم يتم حذفه من المتجر.",
+          };
+        }
+      }
+    }
+
     const result = await prisma.$transaction(async (tx) => {
       const product = await tx.product.findUnique({
         where: { id: productId },

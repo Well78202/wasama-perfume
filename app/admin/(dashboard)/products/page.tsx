@@ -34,6 +34,8 @@ export default async function AdminProductsPage() {
       isActive: true,
       isFeatured: true,
       isBestSeller: true,
+      bostaSyncedAt: true,
+      bostaSyncError: true,
 
       metaTitleAr: true,
       metaTitleEn: true,
@@ -83,7 +85,14 @@ export default async function AdminProductsPage() {
     isActive: product.isActive,
     isFeatured: product.isFeatured,
     isBestSeller: product.isBestSeller,
+    bostaSyncedAt: product.bostaSyncedAt?.toISOString() ?? null,
+    bostaSyncError: product.bostaSyncError,
   }));
 
-  return <ProductsList products={formattedProducts} />;
+  return (
+    <ProductsList
+      products={formattedProducts}
+      bostaSyncEnabled={process.env.BOSTA_FULFILLMENT_SYNC_ENABLED === "true"}
+    />
+  );
 }

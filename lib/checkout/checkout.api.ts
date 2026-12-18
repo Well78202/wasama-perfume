@@ -223,7 +223,8 @@ export async function createCheckoutOrder(
   if (
     !result.orderNumber ||
     typeof result.total !== "number" ||
-    !result.whatsappUrl
+    !result.whatsappUrl ||
+    !result.paymentMethod
   ) {
     throw new Error("invalid_order_response");
   }
@@ -240,5 +241,8 @@ export async function createCheckoutOrder(
     orderNumber: result.orderNumber,
     total: result.total,
     whatsappUrl: result.whatsappUrl,
+    paymentMethod: result.paymentMethod,
+    paymentDestination: result.paymentDestination ?? null,
+    paymentInstructions: result.paymentInstructions ?? "",
   };
 }

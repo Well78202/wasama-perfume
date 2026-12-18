@@ -43,6 +43,14 @@ model Product {
   price         Decimal  @db.Decimal(10, 2)
   oldPrice      Decimal? @db.Decimal(10, 2)
   volume        Int?
+  weight        Int?
+  length        Int?
+  width         Int?
+  height        Int?
+
+  bostaProductId  String?   @unique
+  bostaSyncedAt   DateTime?
+  bostaSyncError  String?   @db.Text
 
   isActive     Boolean @default(true)
   isFeatured   Boolean @default(false)

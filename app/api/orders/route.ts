@@ -7,7 +7,10 @@ import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { getBostaDistricts } from "@/lib/bosta-locations";
 import { getBostaShippingFee } from "@/lib/bosta-pricing";
-import { getStoreSettings } from "@/lib/store-settings";
+import {
+  getStoreSettings,
+  isPaymentMethodAvailable,
+} from "@/lib/store-settings";
 
 export const runtime = "nodejs";
 
@@ -48,7 +51,7 @@ const bodySchema = z
 
     notes: z.string().trim().max(1000).optional(),
 
-    paymentMethod: z.literal("CASH_ON_DELIVERY"),
+    paymentMethod: z.enum(["CASH_ON_DELIVERY", "VODAFONE_CASH", "INSTAPAY"]),
 
     items: z.array(itemSchema).min(1).max(99),
   })
@@ -111,7 +114,7 @@ function hashPayload(data: Body) {
     address: data.address,
     notes: data.notes || "",
 
-    paymentMethod: "CASH_ON_DELIVERY",
+    paymentMethod: data.paymentMethod,
 
     items: [...data.items].sort((a, b) =>
       a.slug.localeCompare(b.slug),
@@ -132,6 +135,18 @@ function orderResponse(
   settings: Awaited<ReturnType<typeof getStoreSettings>>,
 ) {
   const whatsapp = settings.whatsapp.replace(/\D/g, "");
+  const paymentDestination =
+    order.paymentMethod === "VODAFONE_CASH"
+      ? settings.vodafoneCashNumber
+      : order.paymentMethod === "INSTAPAY"
+        ? settings.instapayAddress
+        : null;
+  const paymentName =
+    order.paymentMethod === "VODAFONE_CASH"
+      ? "Vodafone Cash"
+      : order.paymentMethod === "INSTAPAY"
+        ? "InstaPay"
+        : "Cash on delivery";
 
   const message = [
     `طلب جديد - ${settings.storeNameAr}`,
@@ -163,7 +178,12 @@ function orderResponse(
     `الشحن: ${order.shippingFee.toFixed(2)} ج.م`,
     `الإجمالي شامل الشحن: ${order.total.toFixed(2)} ج.م`,
 
-    "طريقة الدفع: الدفع عند الاستلام",
+    `Payment method: ${paymentName}`,
+    ...(paymentDestination ? [`Transfer destination: ${paymentDestination}`] : []),
+    ...(paymentDestination ? [`Amount to transfer: ${order.total.toFixed(2)} EGP`] : []),
+    ...(paymentDestination && settings.paymentInstructions
+      ? [`Payment instructions: ${settings.paymentInstructions}`]
+      : []),
 
     "",
     "يرجى تأكيد الطلب والعنوان قبل تجهيز الشحنة.",
@@ -175,6 +195,9 @@ function orderResponse(
       orderNumber: order.orderNumber,
       total: Number(order.total),
       whatsappUrl: `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`,
+      paymentMethod: order.paymentMethod,
+      paymentDestination,
+      paymentInstructions: paymentDestination ? settings.paymentInstructions : "",
     },
     {
       status: 201,
@@ -352,6 +375,10 @@ export async function POST(request: Request) {
       );
     }
 
+    if (!isPaymentMethodAvailable(settings, data.paymentMethod)) {
+      return fail("Selected payment method is unavailable", 400);
+    }
+
     // ========================================
     // PRODUCTS - NO STOCK SYSTEM
     // ========================================
@@ -455,7 +482,7 @@ export async function POST(request: Request) {
         address: data.address,
         notes: data.notes || null,
 
-        paymentMethod: "CASH_ON_DELIVERY",
+        paymentMethod: data.paymentMethod,
         paymentStatus: "PENDING",
         status: "PENDING_CONFIRMATION",
 

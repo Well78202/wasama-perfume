@@ -57,6 +57,7 @@ export default async function EditProductPage({
   return (
     <ProductForm
       categories={categories}
+      bostaSyncEnabled={process.env.BOSTA_FULFILLMENT_SYNC_ENABLED === "true"}
       product={{
         id: product.id,
 
@@ -80,6 +81,12 @@ export default async function EditProductPage({
         price: product.price.toString(),
         oldPrice: product.oldPrice?.toString() ?? null,
         volume: product.volume,
+        weight: product.weight,
+        length: product.length,
+        width: product.width,
+        height: product.height,
+        bostaProductId: product.bostaProductId,
+        bostaSyncedAt: product.bostaSyncedAt?.toISOString() ?? null,
 
         // Category
         categoryId: product.categoryId,

@@ -63,7 +63,7 @@ export default function TermsPage({ locale }: Props) {
           {
             title: "طرق الدفع",
             description:
-              "يوفر متجر وسامة برفيوم الدفع عند الاستلام فقط. لا يُطلب من العميل تحويل أي مبالغ مقدمًا أو الدفع عبر فودافون كاش أو إنستاباي. يقوم العميل بسداد إجمالي قيمة الطلب، شاملًا تكلفة الشحن، عند استلام الشحنة.",
+              "يمكنك اختيار الدفع عند الاستلام أو التحويل عبر فودافون كاش أو إنستاباي إذا كانت الطريقة متاحة عند إتمام الطلب. عند اختيار التحويل، اتبع تعليمات الدفع الظاهرة وأرسل إيصال التحويل لتأكيده.",
           },
           {
             title: "تأكيد الطلب",
@@ -131,7 +131,7 @@ export default function TermsPage({ locale }: Props) {
           {
             title: "Payment methods",
             description:
-              "Wasama Perfume currently offers cash on delivery only. Customers are not required to make advance payments or transfer money through Vodafone Cash or InstaPay. The full order total, including shipping charges, is paid upon delivery.",
+              "You can choose cash on delivery or transfer through Vodafone Cash or InstaPay when those methods are available at checkout. For transfers, follow the displayed payment instructions and send the receipt so we can verify it.",
           },
           {
             title: "Order confirmation",

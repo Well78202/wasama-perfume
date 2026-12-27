@@ -1,4 +1,3 @@
-
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
@@ -7,8 +6,20 @@ const nextConfig: NextConfig = {
       {
         protocol: "https",
         hostname: "res.cloudinary.com",
+        pathname: "/cin4fdsx/**",
       },
     ],
+  },
+
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.wasamaperfume-eg.store" }],
+        destination: "https://wasamaperfume-eg.store/:path*",
+        permanent: true,
+      },
+    ];
   },
 
   experimental: {

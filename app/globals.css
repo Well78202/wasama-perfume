@@ -46,3 +46,69 @@ a {
 img {
   max-width: 100%;
 }
+
+.article-editor-content .tiptap {
+  min-height: 17rem;
+  outline: none;
+}
+
+.article-editor-content .tiptap > * + * {
+  margin-top: 0.9rem;
+}
+
+.article-editor-content .tiptap h2,
+.article-rich-content h2 {
+  margin-top: 1.5rem;
+  color: #171411;
+  font-size: 1.45em;
+  font-weight: 800;
+  line-height: 1.55;
+}
+
+.article-editor-content .tiptap h3,
+.article-rich-content h3 {
+  margin-top: 1.25rem;
+  color: #302820;
+  font-size: 1.2em;
+  font-weight: 800;
+  line-height: 1.6;
+}
+
+.article-editor-content .tiptap ul,
+.article-rich-content ul {
+  list-style: disc;
+  padding-inline-start: 1.5rem;
+}
+
+.article-editor-content .tiptap ol,
+.article-rich-content ol {
+  list-style: decimal;
+  padding-inline-start: 1.5rem;
+}
+
+.article-editor-content .tiptap li + li,
+.article-rich-content li + li {
+  margin-top: 0.35rem;
+}
+
+.article-editor-content .tiptap blockquote,
+.article-rich-content blockquote {
+  border-inline-start: 3px solid #a66d36;
+  padding-inline-start: 1rem;
+  color: #6b5c4c;
+  font-style: italic;
+}
+
+.article-editor-content .tiptap a,
+.article-rich-content a {
+  color: #9a602e;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.article-editor-content .tiptap hr,
+.article-rich-content hr {
+  border: 0;
+  border-top: 1px solid #e7dfd4;
+  margin-block: 1.5rem;
+}

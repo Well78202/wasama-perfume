@@ -4,7 +4,7 @@ import { auth } from "@/auth";
 import AdminLoginForm from "./AdminLoginForm";
 
 export const metadata = {
-  title: "تسجيل دخول الإدارة | وسامة برفيوم",
+  title: "تسجيل دخول الإدارة",
   robots: {
     index: false,
     follow: false,

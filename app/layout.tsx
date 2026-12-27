@@ -33,17 +33,19 @@ export const metadata: Metadata = {
 
   openGraph: {
     type: "website",
-    siteName: "Wasama Perfume",
+    siteName: "وسامة برفيوم",
     locale: "ar_EG",
     alternateLocale: ["en_US"],
     url: siteUrl,
-    title: "Wasama Perfume | Perfume Store",
-    description: "Wasama Perfume: men's, women's and oriental fragrances in Egypt.",
+    title: "وسامة برفيوم | متجر العطور",
+    description: "وسامة برفيوم متجر متخصص في العطور الرجالية والحريمية وعطور للجنسين في مصر.",
     images: ["/images/logo.jpeg"],
   },
 
   twitter: {
     card: "summary_large_image",
+    title: "وسامة برفيوم | متجر العطور",
+    description: "تسوق العطور الرجالية والحريمية وعطور للجنسين من وسامة برفيوم.",
     images: ["/images/logo.jpeg"],
   },
 

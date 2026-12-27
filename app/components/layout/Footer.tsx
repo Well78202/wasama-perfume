@@ -66,6 +66,10 @@ export default function Footer({ locale }: FooterProps) {
 
   const companyLinks = [
     {
+      name: t.articles,
+      href: `${prefix}/articles`,
+    },
+    {
       name: t.about,
       href: `${prefix}/about`,
     },

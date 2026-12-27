@@ -6,6 +6,8 @@ import SiteLayout from "@/app/components/layout/SiteLayout";
 import ProductCard from "@/app/components/product/ProductCard";
 import { prisma } from "@/lib/prisma";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "العروض والخصومات",
 

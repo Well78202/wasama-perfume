@@ -11,6 +11,7 @@ import {
   Layers3,
   Truck,
   Settings,
+  FileText,
   Menu,
   X,
   ChevronLeft,
@@ -38,6 +39,11 @@ const links = [
     label: "التصنيفات",
     href: "/admin/categories",
     icon: Layers3,
+  },
+  {
+    label: "المقالات",
+    href: "/admin/articles",
+    icon: FileText,
   },
   {
     label: "الشحن",

@@ -6,7 +6,7 @@ import { requireAdmin } from "@/lib/admin-auth";
 import ProductsList from "./ProductsList";
 
 export const metadata: Metadata = {
-  title: "إدارة المنتجات | وسامة برفيوم",
+  title: "إدارة المنتجات",
   robots: {
     index: false,
     follow: false,

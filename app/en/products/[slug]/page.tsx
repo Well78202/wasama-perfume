@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 
 import ProductDetailsPage from "@/app/components/product/ProductDetailsPage";
+import {
+  canonicalProductSlug,
+  removeStoreSuffix,
+} from "@/lib/seo-metadata";
 import { prisma } from "@/lib/prisma";
 
 type PageProps = {
@@ -36,42 +40,51 @@ export async function generateMetadata({
 
   if (!product) {
     return {
-      title: "Product Not Found | Wasama Perfume",
+      title: "Product Not Found",
     };
   }
 
-  return {
-    title:
-      product.metaTitleEn ??
-      `${product.nameEn} | Wasama Perfume`,
+  const title = removeStoreSuffix(
+    product.metaTitleEn?.trim() || product.nameEn,
+    "Wasama Perfume",
+  );
+  const description =
+    product.metaDescriptionEn?.trim() ||
+    product.descriptionEn?.trim() ||
+    undefined;
+  const canonicalSlug = canonicalProductSlug(slug);
+  const canonicalPath = `/en/products/${encodeURIComponent(canonicalSlug)}`;
 
-    description:
-      product.metaDescriptionEn ??
-      product.descriptionEn ??
-      undefined,
+  return {
+    title,
+    description,
 
     alternates: {
-      canonical: `/en/products/${slug}`,
+      canonical: canonicalPath,
 
       languages: {
-        "ar-EG": `/products/${slug}`,
-        en: `/en/products/${slug}`,
+        "ar-EG": `/products/${encodeURIComponent(canonicalSlug)}`,
+        en: `/en/products/${encodeURIComponent(canonicalSlug)}`,
       },
     },
 
     openGraph: {
-      title:
-        product.metaTitleEn ??
-        `${product.nameEn} | Wasama Perfume`,
-
-      description:
-        product.metaDescriptionEn ??
-        product.descriptionEn ??
-        undefined,
+      type: "website",
+      locale: "en_US",
+      siteName: "Wasama Perfume",
+      title,
+      description,
+      url: canonicalPath,
 
       images: product.images[0]?.url
-        ? [product.images[0].url]
+        ? [{ url: product.images[0].url, alt: product.nameEn }]
         : undefined,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: product.images[0]?.url ? [product.images[0].url] : undefined,
     },
   };
 }

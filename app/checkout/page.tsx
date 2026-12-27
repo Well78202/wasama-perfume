@@ -4,7 +4,7 @@ import Footer from "@/app/components/layout/Footer";
 import CheckoutPageContent from "@/app/components/checkout/CheckoutPageContent";
 
 export const metadata = {
-  title: "إتمام الطلب | وسامة برفيوم",
+  title: "إتمام الطلب",
   robots: { index: false, follow: false },
 };
 

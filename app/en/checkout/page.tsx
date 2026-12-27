@@ -4,7 +4,7 @@ import Footer from "@/app/components/layout/Footer";
 import CheckoutPageContent from "@/app/components/checkout/CheckoutPageContent";
 
 export const metadata = {
-  title: "Checkout | Wasama Perfume",
+  title: "Checkout",
   robots: { index: false, follow: false },
 };
 

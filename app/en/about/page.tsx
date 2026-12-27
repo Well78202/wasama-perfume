@@ -4,7 +4,7 @@ import AboutPage from "@/app/components/pages/AboutPage";
 import SiteLayout from "@/app/components/layout/SiteLayout";
 
 export const metadata: Metadata = {
-  title: "About Us | Wasama Perfume",
+  title: "About Us",
   description:
     "Discover Wasama Perfume, a fragrance store dedicated to helping you find a scent that reflects your personality.",
   alternates: {

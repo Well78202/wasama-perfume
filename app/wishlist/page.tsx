@@ -6,10 +6,12 @@ import Footer from "@/app/components/layout/Footer";
 import WishlistPageContent from "@/app/components/wishlist/WishlistPageContent";
 import { prisma } from "@/lib/prisma";
 
+export const dynamic = "force-dynamic";
+
 /* ================= METADATA ================= */
 
 export const metadata: Metadata = {
-  title: "المفضلة | وسامة برفيوم",
+  title: "المفضلة",
 
   description:
     "تصفح قائمة عطورك المفضلة في وسامة برفيوم.",

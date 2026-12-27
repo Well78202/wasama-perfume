@@ -5,8 +5,10 @@ import Header from "@/app/components/layout/Header";
 import Footer from "@/app/components/layout/Footer";
 import ProductsPageContent from "@/app/components/product/ProductsPageContent";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
-  title: "كل العطور | وسامة برفيوم",
+  title: "كل العطور",
   description:
     "تسوق مجموعة مختارة من العطور الرجالية والحريمية والشرقية من وسامة برفيوم.",
 

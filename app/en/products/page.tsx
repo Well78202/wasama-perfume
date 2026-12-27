@@ -5,8 +5,10 @@ import Header from "@/app/components/layout/Header";
 import Footer from "@/app/components/layout/Footer";
 import ProductsPageContent from "@/app/components/product/ProductsPageContent";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
-  title: "All Perfumes | Wasama Perfume",
+  title: "All Perfumes",
   description:
     "Shop men's, women's and oriental fragrances at Wasama Perfume.",
 

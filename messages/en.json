@@ -7,6 +7,7 @@
     "unisex": "Unisex Perfumes",
     "brands": "Brands",
     "offers": "Offers",
+    "articles": "Journal",
     "search": "Search for your favorite perfume...",
     "searchLabel": "Search",
     "wishlist": "Wishlist",
@@ -94,6 +95,7 @@
   "description": "Wasama Perfume is your destination for a curated selection of men's, women's and oriental fragrances.",
 
   "shop": "Shop",
+  "articles": "Fragrance Journal",
   "allProducts": "All Perfumes",
   "men": "Men's Perfumes",
   "women": "Women's Perfumes",

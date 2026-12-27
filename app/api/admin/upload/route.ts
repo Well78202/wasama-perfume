@@ -33,6 +33,8 @@ export async function POST(request: Request) {
   try {
     const formData = await request.formData();
     const file = formData.get("file");
+    const requestedFolder = formData.get("folder");
+    const folder = requestedFolder === "articles" ? "wasama-perfume/articles" : "wasama-perfume/products";
 
     if (
       request.headers.has("content-length") &&
@@ -78,7 +80,7 @@ export async function POST(request: Request) {
     }>((resolve, reject) => {
       const stream = cloudinary.uploader.upload_stream(
         {
-          folder: "wasama-perfume/products",
+          folder,
           resource_type: "image",
           overwrite: false,
         },

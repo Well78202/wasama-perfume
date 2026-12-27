@@ -1,5 +1,6 @@
 
 import type { MetadataRoute } from "next";
+import { isCanonicalProductSlug } from "@/lib/seo-metadata";
 import { prisma } from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
@@ -13,7 +14,8 @@ function localizedEntry(
   path: string,
   lastModified: Date,
   changeFrequency: "daily" | "weekly" | "monthly" = "weekly",
-  priority = 0.7
+  priority = 0.7,
+  images?: string[],
 ): MetadataRoute.Sitemap {
   const arUrl = `${SITE_URL}${path}`;
   const enUrl = path === "/" ? `${SITE_URL}/en` : `${SITE_URL}/en${path}`;
@@ -36,10 +38,12 @@ function localizedEntry(
     {
       url: arUrl,
       ...common,
+      ...(images?.length ? { images } : {}),
     },
     {
       url: enUrl,
       ...common,
+      ...(images?.length ? { images } : {}),
     },
   ];
 }
@@ -47,7 +51,7 @@ function localizedEntry(
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // ================= FETCH ACTIVE PRODUCTS & CATEGORIES =================
 
-  const [products, categories] = await Promise.all([
+  const [products, categories, articles] = await Promise.all([
     prisma.product.findMany({
       where: {
         isActive: true,
@@ -56,6 +60,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       select: {
         slug: true,
         updatedAt: true,
+        images: {
+          orderBy: { sortOrder: "asc" },
+          select: { url: true },
+        },
       },
     }),
 
@@ -67,6 +75,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       select: {
         slug: true,
         updatedAt: true,
+      },
+    }),
+
+    prisma.article.findMany({
+      where: { isPublished: true },
+      select: {
+        slug: true,
+        updatedAt: true,
+        coverImage: true,
       },
     }),
   ]);
@@ -86,18 +103,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...localizedEntry("/privacy-policy", now, "monthly", 0.3),
     ...localizedEntry("/terms", now, "monthly", 0.3),
     ...localizedEntry("/offers", now, "weekly", 0.7),
+    ...localizedEntry("/articles", now, "weekly", 0.7),
   ];
 
   // ================= PRODUCT PAGES =================
 
-  const productPages = products.flatMap((product) =>
-    localizedEntry(
-      `/products/${encodeURIComponent(product.slug)}`,
-      product.updatedAt,
-      "weekly",
-      0.8
-    )
-  );
+  const productPages = products
+    .filter((product) => isCanonicalProductSlug(product.slug))
+    .flatMap((product) =>
+      localizedEntry(
+        `/products/${encodeURIComponent(product.slug)}`,
+        product.updatedAt,
+        "weekly",
+        0.8,
+        product.images.map((image) => image.url),
+      )
+    );
 
   // ================= CATEGORY PAGES =================
 
@@ -110,11 +131,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     )
   );
 
+  const articlePages = articles.flatMap((article) =>
+    localizedEntry(
+      `/articles/${encodeURIComponent(article.slug)}`,
+      article.updatedAt,
+      "monthly",
+      0.6,
+      article.coverImage ? [article.coverImage] : undefined,
+    )
+  );
+
   // ================= FINAL SITEMAP =================
 
   return [
     ...staticPages,
     ...productPages,
     ...categoryPages,
+    ...articlePages,
   ];
 }

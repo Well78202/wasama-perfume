@@ -10,8 +10,10 @@ import Header from "@/app/components/layout/Header";
 import Footer from "@/app/components/layout/Footer";
 import { prisma } from "@/lib/prisma";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
-  title: "Perfume Categories | Wasama Perfume",
+  title: "Perfume Categories",
   description:
     "Explore perfume categories at Wasama Perfume and shop men's, women's and oriental fragrances.",
   alternates: {

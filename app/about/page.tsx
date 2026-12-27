@@ -4,7 +4,7 @@ import AboutPage from "@/app/components/pages/AboutPage";
 import SiteLayout from "../components/layout/SiteLayout";
 
 export const metadata: Metadata = {
-  title: "من نحن | وسامة برفيوم",
+  title: "من نحن",
   description:
     "تعرف على وسامة برفيوم، متجر العطور الذي يساعدك على اكتشاف العطر المناسب لشخصيتك وذوقك.",
   alternates: {

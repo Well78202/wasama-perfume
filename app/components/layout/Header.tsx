@@ -45,6 +45,10 @@ export default function Header({ locale }: HeaderProps) {
       name: t.offers,
       href: `${prefix}/offers`,
     },
+    {
+      name: t.articles,
+      href: `${prefix}/articles`,
+    },
   ];
 
   return (
@@ -53,16 +57,16 @@ export default function Header({ locale }: HeaderProps) {
         <div
           className="
             mx-auto
-            flex h-[72px] w-full
-            max-w-[1440px]
+            flex h-18 w-full
+            max-w-360
             items-center
             justify-between
             gap-2
             px-3
-            sm:h-[78px]
+            sm:h-19.5
             sm:gap-4
             sm:px-5
-            lg:h-[82px]
+            lg:h-20.5
             lg:px-8
           "
         >
@@ -104,12 +108,12 @@ export default function Header({ locale }: HeaderProps) {
               priority
               className="
                 h-auto
-                w-[82px]
+                w-20.5
                 max-w-full
                 object-contain
-                min-[380px]:w-[95px]
-                sm:w-[110px]
-                lg:w-[120px]
+                min-[380px]:w-23.75
+                sm:w-27.5
+                lg:w-30
               "
             />
           </Link>
@@ -159,7 +163,7 @@ export default function Header({ locale }: HeaderProps) {
 
                     after:absolute
                     after:bottom-0
-                    after:start-0
+                    after:inset-s-0
                     after:h-px
                     after:w-0
                     after:bg-[#a66d36]

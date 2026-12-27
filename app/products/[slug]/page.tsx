@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import ProductDetailsPage from "@/app/components/product/ProductDetailsPage";
+import {
+  canonicalProductSlug,
+  removeStoreSuffix,
+} from "@/lib/seo-metadata";
 import { prisma } from "@/lib/prisma";
 
 type PageProps = {
@@ -45,16 +49,18 @@ export async function generateMetadata({
     };
   }
 
-  const title =
-    product.metaTitleAr?.trim() ||
-    `${product.nameAr} | ${STORE_NAME}`;
+  const title = removeStoreSuffix(
+    product.metaTitleAr?.trim() || product.nameAr,
+    STORE_NAME,
+  );
 
   const description =
     product.metaDescriptionAr?.trim() ||
     product.descriptionAr?.trim() ||
     `اكتشف عطر ${product.nameAr} من وسامة برفيوم وتسوق مجموعتنا من العطور.`;
 
-  const productPath = `/products/${encodeURIComponent(slug)}`;
+  const canonicalSlug = canonicalProductSlug(slug);
+  const productPath = `/products/${encodeURIComponent(canonicalSlug)}`;
 
   const image = product.images[0]?.url;
 
@@ -66,7 +72,7 @@ export async function generateMetadata({
       canonical: productPath,
       languages: {
         "ar-EG": productPath,
-        en: `/en${productPath}`,
+        en: `/en/products/${encodeURIComponent(canonicalSlug)}`,
         "x-default": productPath,
       },
     },

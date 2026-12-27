@@ -8,6 +8,8 @@ import NewArrivals from "./components/home/NewArrivals";
 import Features from "./components/home/Features";
 import Contact from "./components/home/Contact";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   alternates: {
     canonical: "/",

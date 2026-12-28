@@ -115,6 +115,10 @@ model Order {
   checkoutKey         String? @unique
   checkoutPayloadHash String?
 
+  // Marketing measurement consent and the minimum CAPI web-event context.
+  metaMarketingConsent Boolean @default(false)
+  metaClientUserAgent  String? @db.VarChar(512)
+
   // Customer information
   customerName   String
   phone          String
@@ -154,6 +158,7 @@ model Order {
 
   // Order relations
   items OrderItem[]
+  metaEvents MetaEventOutbox[]
 
   // Refund tracking
   refundStatus RefundStatus @default(NONE)
@@ -170,6 +175,27 @@ model Order {
   @@index([bostaTrackingNumber])
   @@index([bostaShipmentStatus])
   @@index([refundStatus])
+}
+
+model MetaEventOutbox {
+  id        String @id @default(cuid())
+  orderId   String
+  order     Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  eventId   String @unique
+  eventName String
+  status    MetaEventStatus @default(PENDING)
+
+  attempts      Int       @default(0)
+  nextAttemptAt DateTime  @default(now())
+  processedAt   DateTime?
+  lastError     String?   @db.Text
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@unique([orderId, eventName])
+  @@index([status, nextAttemptAt])
+  @@index([status, updatedAt])
 }
 
 // =========================
@@ -267,6 +293,13 @@ enum RefundStatus {
   NONE
   PENDING
   COMPLETED
+}
+
+enum MetaEventStatus {
+  PENDING
+  PROCESSING
+  SENT
+  FAILED
 }
 
 model Article {

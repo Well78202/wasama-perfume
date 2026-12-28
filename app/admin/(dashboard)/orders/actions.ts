@@ -6,6 +6,8 @@ import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/admin-auth";
 import { BostaDeliveryError, createBostaDelivery } from "@/lib/bosta-deliveries";
+import { processMetaPurchaseOutbox } from "@/lib/meta-capi-outbox";
+import { enqueueMetaPurchaseAfterConfirmation } from "@/lib/meta-capi-outbox-core";
 
 type ActionResult = {
   success: boolean;
@@ -388,20 +390,42 @@ export async function sendOrderToBosta(
   }
 
   try {
-    const saved = await prisma.order.updateMany({
-      where: { id: order.id, bostaShipmentStatus: "CREATING", bostaShipmentId: null },
-      data: {
-        bostaShipmentId: created.shipmentId,
-        bostaTrackingNumber: created.trackingNumber,
-        bostaShipmentStatus: "CREATED",
-        bostaCreatedAt: new Date(),
-        bostaLastSyncedAt: new Date(),
-        bostaError: null,
-        status: "CONFIRMED",
-      },
-    });
+    const outboxId = await prisma.$transaction(async (tx) => {
+      const currentOrder = await tx.order.findUnique({
+        where: { id: order.id },
+        select: { status: true, metaMarketingConsent: true },
+      });
+      if (!currentOrder) throw new Error("Order no longer exists after Bosta created the shipment");
 
-    if (saved.count !== 1) throw new Error("Shipment was created but the order could not be updated");
+      const saved = await tx.order.updateMany({
+        where: { id: order.id, bostaShipmentStatus: "CREATING", bostaShipmentId: null },
+        data: {
+          bostaShipmentId: created.shipmentId,
+          bostaTrackingNumber: created.trackingNumber,
+          bostaShipmentStatus: "CREATED",
+          bostaCreatedAt: new Date(),
+          bostaLastSyncedAt: new Date(),
+          bostaError: null,
+          status: "CONFIRMED",
+        },
+      });
+
+      if (saved.count !== 1) throw new Error("Shipment was created but the order could not be updated");
+
+      return enqueueMetaPurchaseAfterConfirmation(tx, {
+        orderId: order.id,
+        previousStatus: currentOrder.status,
+        marketingConsent: currentOrder.metaMarketingConsent,
+      });
+    }, transactionOptions);
+
+    if (outboxId) {
+      try {
+        await processMetaPurchaseOutbox(outboxId);
+      } catch {
+        // The persisted outbox is retried by the scheduled worker; Meta cannot fail order confirmation.
+      }
+    }
   } catch (error) {
     console.error("Bosta delivery created but order update failed:", error);
     try {

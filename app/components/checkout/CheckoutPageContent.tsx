@@ -34,7 +34,7 @@ import PaymentMethod from "./PaymentMethod";
 import PrivacyConsent from "./PrivacyConsent";
 import OrderSummary from "./OrderSummary";
 import OrderSuccess from "./OrderSuccess";
-import { trackMetaEvent, trackMetaEventOnce } from "@/lib/meta-pixel";
+import { hasMetaConsent, trackMetaEvent } from "@/lib/meta-pixel";
 
 const INITIAL_ERROR = "";
 
@@ -344,6 +344,7 @@ export default function CheckoutPageContent({ locale }: { locale: Locale }) {
     setError("");
 
     try {
+      const metaMarketingConsent = hasMetaConsent();
       const payload = {
         ...form,
 
@@ -420,6 +421,7 @@ export default function CheckoutPageContent({ locale }: { locale: Locale }) {
         },
         body: JSON.stringify({
           ...payload,
+          metaMarketingConsent,
           checkoutKey: attempt.key,
         }),
       });
@@ -444,17 +446,6 @@ export default function CheckoutPageContent({ locale }: { locale: Locale }) {
         paymentDestination: result.paymentDestination ?? null,
         paymentInstructions: result.paymentInstructions ?? "",
       };
-
-      trackMetaEventOnce(
-        `wasama-meta-purchase:${order.orderNumber}`,
-        "Purchase",
-        {
-          value: order.total,
-          currency: "EGP",
-          order_id: order.orderNumber,
-        },
-        `wasama-purchase-${order.orderNumber}`,
-      );
 
       setCreatedOrder(order);
 

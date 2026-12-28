@@ -81,7 +81,7 @@ export default function PrivacyPage({ locale }: Props) {
           {
             title: "ملفات تعريف الارتباط",
             description:
-              "نستخدم التخزين الضروري لوظائف الموقع، ونستخدم Meta Pixel بعد موافقتك فقط لقياس الزيارات وأحداث التسوق وتحسين الإعلانات. يمكنك السماح بالتتبع أو رفضه أو تغيير اختيارك من إعدادات ملفات التتبع في هذه الصفحة. لا نرسل إلى Meta اسمك أو رقم هاتفك أو عنوانك أو بيانات الدفع.",
+              "نستخدم التخزين الضروري لوظائف الموقع، ونستخدم Meta Pixel بعد موافقتك فقط لقياس الزيارات وأحداث التسوق وتحسين الإعلانات. عند إرسال حدث Purchase عبر CAPI، نرسل أيضًا معلومات تقنية محدودة عن المتصفح اللازمة للحدث. يمكنك السماح بالتتبع أو رفضه أو تغيير اختيارك من إعدادات ملفات التتبع في هذه الصفحة. لا نرسل إلى Meta اسمك أو رقم هاتفك أو عنوانك أو بيانات الدفع.",
             icon: "cookies",
           },
           {
@@ -151,7 +151,7 @@ export default function PrivacyPage({ locale }: Props) {
           {
             title: "Cookies and similar technologies",
             description:
-              "We use essential storage for site functions and, only with your consent, Meta Pixel to measure visits and shopping events and improve advertising. You can accept or reject tracking, or change your choice using the tracking preferences control on this page. We do not send your name, phone number, address, or payment details to Meta.",
+              "We use essential storage for site functions and, only with your consent, Meta Pixel to measure visits and shopping events and improve advertising. For a Purchase sent through CAPI, we also send limited browser information needed for the event. You can accept or reject tracking, or change your choice using the tracking preferences control on this page. We do not send your name, phone number, address, or payment details to Meta.",
             icon: "cookies",
           },
           {

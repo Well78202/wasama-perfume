@@ -1,6 +1,6 @@
 "use client";
 
-export const META_PIXEL_ID = "1204187778667411";
+export const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "";
 export const META_CONSENT_KEY = "wasama-meta-marketing-consent";
 
 type MetaEventData = Record<string, unknown>;
@@ -54,7 +54,7 @@ export function openMetaConsentSettings(): void {
 }
 
 export function ensureMetaPixel(): void {
-  if (typeof window === "undefined" || !hasMetaConsent()) return;
+  if (typeof window === "undefined" || !META_PIXEL_ID || !hasMetaConsent()) return;
 
   if (!window.fbq) {
     const fbq = function (...args: unknown[]) {
@@ -100,7 +100,7 @@ export function trackMetaEvent(
   data: MetaEventData = {},
   eventId = createMetaEventId(),
 ): string | null {
-  if (!hasMetaConsent()) return null;
+  if (!META_PIXEL_ID || !hasMetaConsent()) return null;
 
   ensureMetaPixel();
   window.fbq?.("track", eventName, data, { eventID: eventId });

@@ -30,6 +30,7 @@ const itemSchema = z
 const bodySchema = z
   .object({
     checkoutKey: z.string().uuid(),
+    metaMarketingConsent: z.boolean().optional().default(false),
 
     customerName: z.string().trim().min(3).max(100),
 
@@ -458,6 +459,11 @@ export async function POST(request: Request) {
       data: {
         checkoutKey: data.checkoutKey,
         checkoutPayloadHash: payloadHash,
+
+        metaMarketingConsent: data.metaMarketingConsent,
+        metaClientUserAgent: data.metaMarketingConsent
+          ? request.headers.get("user-agent")?.slice(0, 512) ?? null
+          : null,
 
         orderNumber: `WS-${randomUUID()
           .replace(/-/g, "")

@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "test:meta-capi": "node --experimental-strip-types --test tests/meta-capi-request.test.mjs",
+    "test:meta-catalog": "node --experimental-strip-types --test tests/meta-product-catalog.test.mjs",
     "test:meta-outbox": "node --experimental-strip-types --test tests/meta-outbox.integration.test.mjs",
     "postinstall": "prisma generate"
   },

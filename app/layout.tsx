@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Cairo, Inter } from "next/font/google";
 import "./globals.css";
 import WhatsAppButton from "@/app/components/layout/WhatsAppButton";
+import MetaPixelManager from "@/app/components/layout/MetaPixelManager";
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://wasamaperfume-eg.store").replace(/\/+$/, "");
 const cairo = Cairo({
   subsets: ["arabic", "latin"],
@@ -72,6 +73,7 @@ export default function RootLayout({
     >
       <body>
         {children}
+        <MetaPixelManager />
         <WhatsAppButton />
       </body>
     </html>

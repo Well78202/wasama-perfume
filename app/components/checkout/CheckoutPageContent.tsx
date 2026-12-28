@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 
 import { getCart, clearCart, type CartItem } from "@/lib/cart";
 import type { Locale } from "@/lib/translations";
@@ -34,6 +34,7 @@ import PaymentMethod from "./PaymentMethod";
 import PrivacyConsent from "./PrivacyConsent";
 import OrderSummary from "./OrderSummary";
 import OrderSuccess from "./OrderSuccess";
+import { trackMetaEvent, trackMetaEventOnce } from "@/lib/meta-pixel";
 
 const INITIAL_ERROR = "";
 
@@ -62,6 +63,7 @@ export default function CheckoutPageContent({ locale }: { locale: Locale }) {
   const [createdOrder, setCreatedOrder] = useState<CreatedOrder | null>(null);
 
   const [accepted, setAccepted] = useState(false);
+  const checkoutEventSent = useRef(false);
 
   // ----------------------------------------
   // Load checkout data
@@ -193,6 +195,22 @@ export default function CheckoutPageContent({ locale }: { locale: Locale }) {
   );
 
   const subtotal = useMemo(() => rows.reduce((sum, row) => sum + (row.product?.price ?? 0) * row.quantity, 0), [rows]);
+
+  useEffect(() => {
+    if (loading || checkoutEventSent.current || items.length === 0 || products.length === 0) return;
+
+    checkoutEventSent.current = true;
+    trackMetaEvent("InitiateCheckout", {
+      content_type: "product",
+      content_ids: rows.filter((row) => row.product).map((row) => row.slug),
+      contents: rows
+        .filter((row) => row.product)
+        .map((row) => ({ id: row.slug, quantity: row.quantity })),
+      num_items: rows.reduce((count, row) => count + row.quantity, 0),
+      value: subtotal,
+      currency: "EGP",
+    });
+  }, [items.length, loading, products.length, rows, subtotal]);
 
   // ----------------------------------------
   // Shipping based on Bosta city
@@ -426,6 +444,17 @@ export default function CheckoutPageContent({ locale }: { locale: Locale }) {
         paymentDestination: result.paymentDestination ?? null,
         paymentInstructions: result.paymentInstructions ?? "",
       };
+
+      trackMetaEventOnce(
+        `wasama-meta-purchase:${order.orderNumber}`,
+        "Purchase",
+        {
+          value: order.total,
+          currency: "EGP",
+          order_id: order.orderNumber,
+        },
+        `wasama-purchase-${order.orderNumber}`,
+      );
 
       setCreatedOrder(order);
 

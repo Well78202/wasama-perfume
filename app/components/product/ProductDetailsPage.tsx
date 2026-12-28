@@ -9,6 +9,7 @@ import ProductCard from "@/app/components/product/ProductCard";
 import { prisma } from "@/lib/prisma";
 import type { Locale } from "@/lib/translations";
 import AddToCartButton from "../cart/AddToCartButton";
+import ProductViewContent from "./ProductViewContent";
 
 type ProductDetailsPageProps = {
   locale: Locale;
@@ -133,6 +134,8 @@ export default async function ProductDetailsPage({ locale, slug }: ProductDetail
         />
       )}
 
+      <ProductViewContent productId={product.slug} value={price} />
+
       <Header locale={locale} />
 
       <main className="min-h-screen bg-[#fcf9f5]">
@@ -235,7 +238,7 @@ export default async function ProductDetailsPage({ locale, slug }: ProductDetail
 
                 {/* Add To Cart */}
                 <div className="mt-8 max-w-130">
-                  <AddToCartButton slug={product.slug} locale={locale} />
+                  <AddToCartButton slug={product.slug} locale={locale} price={price} />
                 </div>
 
                 {/* Benefits */}

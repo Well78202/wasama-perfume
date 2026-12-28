@@ -198,7 +198,7 @@ export default function ProductCard({ locale, product }: ProductCardProps) {
               [&_button:hover]:bg-[#a77c4b]!
             "
           >
-            <AddToCartButton slug={product.slug} locale={locale} />
+            <AddToCartButton slug={product.slug} locale={locale} price={product.price} />
           </div>
 
           {/* DETAILS BUTTON */}

@@ -5,12 +5,14 @@ import { useState } from "react";
 import { ShoppingBag, Check } from "lucide-react";
 import { addToCart } from "@/lib/cart";
 import type { Locale } from "@/lib/translations";
+import { trackMetaEvent } from "@/lib/meta-pixel";
 
 type Props = {
   slug: string;
   locale: Locale;
   disabled?: boolean;
   quantity?: number;
+  price?: number;
 };
 
 export default function AddToCartButton({
@@ -18,6 +20,7 @@ export default function AddToCartButton({
   locale,
   disabled = false,
   quantity = 1,
+  price,
 }: Props) {
   const [added, setAdded] = useState(false);
   const isArabic = locale === "ar";
@@ -31,6 +34,14 @@ export default function AddToCartButton({
     );
 
     addToCart(slug, safeQuantity);
+    trackMetaEvent("AddToCart", {
+      content_type: "product",
+      content_ids: [slug],
+      contents: [{ id: slug, quantity: safeQuantity }],
+      ...(typeof price === "number" && Number.isFinite(price)
+        ? { value: price * safeQuantity, currency: "EGP" }
+        : {}),
+    });
     setAdded(true);
   }
 

@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 
 import type { Locale } from "@/lib/translations";
+import MetaConsentSettingsButton from "@/app/components/layout/MetaConsentSettingsButton";
 
 type Props = {
   locale: Locale;
@@ -80,7 +81,7 @@ export default function PrivacyPage({ locale }: Props) {
           {
             title: "ملفات تعريف الارتباط",
             description:
-              "قد يستخدم الموقع ملفات تعريف الارتباط أو تقنيات تخزين مشابهة لتشغيل الوظائف الأساسية وتحسين تجربة التصفح. وقد تختلف هذه التقنيات بحسب الخدمات والأدوات المستخدمة فعليًا على الموقع.",
+              "نستخدم التخزين الضروري لوظائف الموقع، ونستخدم Meta Pixel بعد موافقتك فقط لقياس الزيارات وأحداث التسوق وتحسين الإعلانات. يمكنك السماح بالتتبع أو رفضه أو تغيير اختيارك من إعدادات ملفات التتبع في هذه الصفحة. لا نرسل إلى Meta اسمك أو رقم هاتفك أو عنوانك أو بيانات الدفع.",
             icon: "cookies",
           },
           {
@@ -150,7 +151,7 @@ export default function PrivacyPage({ locale }: Props) {
           {
             title: "Cookies and similar technologies",
             description:
-              "Our website may use cookies or similar storage technologies to support essential functions and improve the browsing experience. The technologies used may depend on the services and tools actually active on the website.",
+              "We use essential storage for site functions and, only with your consent, Meta Pixel to measure visits and shopping events and improve advertising. You can accept or reject tracking, or change your choice using the tracking preferences control on this page. We do not send your name, phone number, address, or payment details to Meta.",
             icon: "cookies",
           },
           {
@@ -271,6 +272,7 @@ export default function PrivacyPage({ locale }: Props) {
           <div>
             <h2 className="mb-4 text-xl font-extrabold">{content.noticeTitle}</h2>
             <p className="text-sm leading-8 text-[#746d65]">{content.notice}</p>
+            <MetaConsentSettingsButton locale={locale} />
           </div>
         </div>
       </section>

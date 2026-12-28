@@ -10,6 +10,12 @@ const SITE_URL = (
   "https://wasamaperfume-eg.store"
 ).replace(/\/+$/, "");
 
+function absoluteImageUrl(imageUrl: string): string {
+  return /^https?:\/\//i.test(imageUrl)
+    ? imageUrl
+    : new URL(imageUrl, "https://wasamaperfume-eg.store").toString();
+}
+
 function localizedEntry(
   path: string,
   lastModified: Date,
@@ -116,7 +122,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         product.updatedAt,
         "weekly",
         0.8,
-        product.images.map((image) => image.url),
+        product.images.map((image) => absoluteImageUrl(image.url)),
       )
     );
 
@@ -137,7 +143,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       article.updatedAt,
       "monthly",
       0.6,
-      article.coverImage ? [article.coverImage] : undefined,
+      article.coverImage ? [absoluteImageUrl(article.coverImage)] : undefined,
     )
   );
 

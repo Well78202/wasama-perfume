@@ -1,4 +1,3 @@
-
 import Image from "next/image";
 import Link from "next/link";
 import MobileMenu from "@/app/components/layout/MobileMenu";
@@ -7,7 +6,7 @@ import WishlistHeaderButton from "@/app/components/layout/WishlistHeaderButton";
 import CartHeaderButton from "@/app/components/cart/CartHeaderButton";
 
 import { getMessages, type Locale } from "@/lib/translations";
-
+import ProductSearch from "@/app/components/product/ProductSearch";
 type HeaderProps = {
   locale: Locale;
 };
@@ -73,21 +72,14 @@ export default function Header({ locale }: HeaderProps) {
           {/* ================= MOBILE MENU ================= */}
 
           <div className="flex shrink-0 items-center lg:hidden">
-            <MobileMenu
-              navigation={navigation}
-              isArabic={isArabic}
-            />
+            <MobileMenu navigation={navigation} isArabic={isArabic} />
           </div>
 
           {/* ================= LOGO ================= */}
 
           <Link
             href={isArabic ? "/" : "/en"}
-            aria-label={
-              isArabic
-                ? "وسامة برفيوم - الرئيسية"
-                : "Wasama Perfume - Home"
-            }
+            aria-label={isArabic ? "وسامة برفيوم - الرئيسية" : "Wasama Perfume - Home"}
             className="
               relative
               block
@@ -98,11 +90,7 @@ export default function Header({ locale }: HeaderProps) {
           >
             <Image
               src="/images/logo.jpeg"
-              alt={
-                isArabic
-                  ? "وسامة برفيوم"
-                  : "Wasama Perfume"
-              }
+              alt={isArabic ? "وسامة برفيوم" : "Wasama Perfume"}
               width={180}
               height={70}
               priority
@@ -117,15 +105,12 @@ export default function Header({ locale }: HeaderProps) {
               "
             />
           </Link>
-
+          <div className="flex min-w-0 flex-1 items-center px-2 lg:max-w-65 xl:max-w-75">
+            <ProductSearch locale={locale} />
+          </div>
           {/* ================= DESKTOP NAVIGATION ================= */}
-
           <nav
-            aria-label={
-              isArabic
-                ? "القائمة الرئيسية"
-                : "Main navigation"
-            }
+            aria-label={isArabic ? "القائمة الرئيسية" : "Main navigation"}
             className="
               hidden
               min-w-0
